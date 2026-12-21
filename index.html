@@ -9,6 +9,8 @@
 
 .hero .wrap{grid-template-columns:1.55fr 1fr}.subject{min-height:205px}.subject-status{margin-top:auto}.project-feature{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;border:1px solid var(--line);border-left:4px solid var(--accent);padding:26px;background:#fff}.project-feature p{max-width:680px;color:var(--muted)}.project-feature .eyebrow{margin-bottom:8px}@media(max-width:850px){.hero .wrap{grid-template-columns:1fr}}@media(max-width:600px){.project-feature{grid-template-columns:1fr;padding:20px}}
 .brandmark{display:block;width:46px;height:46px;flex:0 0 46px;object-fit:contain;padding:0;border:0}.hero .school-hero-logo{display:block;width:100%;height:auto;max-width:380px}@media(max-width:850px){.hero .school-hero-logo{justify-self:start;max-width:min(100%,285px)}}
+/* Rozcestník zobrazí předmět, až jeho dlaždice dostane cílový odkaz. */
+#predmety .grid > .subject:not(a[href]:not([href=""]):not([href="#"])):not(:has(a[href]:not([href=""]):not([href="#"]))) {display:none}
 </style><script>// Přesměrování původních přímých odkazů na školení a další stránky.
 if(['#uvod','#pedagogove','#zaci','#verejnost','#materialy','#projekt'].includes(location.hash))location.replace('./digitalni-bezpecnost/'+location.hash);</script></head>
 <body><a class="skip" href="#content">Přeskočit na obsah</a><div class="utility"><div class="wrap"><span>Digitální studovna</span><a href="https://www.gymklob.cz/">← Oficiální web gymnázia</a></div></div>
