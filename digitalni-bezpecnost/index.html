@@ -12,6 +12,8 @@
 .ai-practice{margin:20px 0;padding:20px;border:1px solid var(--line);background:var(--soft)}.ai-practice .eyebrow{margin-bottom:6px}.ai-track{height:8px;background:#dce1e3;margin:18px 0 6px}.ai-track span{display:block;background:var(--accent);height:100%;width:0;transition:width .2s}.ai-stage{margin-top:16px}.ai-options{display:grid;gap:8px;margin:14px 0}.ai-option{text-align:left;padding:13px;border:1px solid #87999d;background:#fff;color:var(--ink);border-radius:3px;white-space:normal;line-height:1.5}.ai-option:hover:not(:disabled){border-color:var(--accent-dark);background:#e8f0f1}.ai-option:disabled{opacity:1;cursor:default}.ai-option.ai-right{border:2px solid #287449;background:#edf8ef}.ai-option.ai-wrong{border:2px solid #ad433a;background:#fff2ef}.ai-feedback{padding:14px;border-left:4px solid #287449;background:#fff;margin:12px 0}.ai-feedback.wrong{border-left-color:#ad433a}.ai-stage>.btn{margin-top:12px}.ai-practice>.small:last-child{margin-top:18px}@media(max-width:600px){.ai-practice{padding:12px}.ai-option{padding:10px}}
 .o2-project-logo{display:inline-flex;justify-self:center;align-items:center;max-width:100%;margin-top:14px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:6px}.o2-project-logo img{display:block;max-width:100%;height:auto}@media(max-width:850px){.o2-project-logo{justify-self:start}}
 .student-works{margin-top:36px}.student-work{border:1px solid var(--line);border-top:3px solid var(--accent);padding:24px;margin-top:18px;background:var(--paper)}.student-work .eyebrow{margin-bottom:8px}.student-work .actions{margin-top:16px}.student-method{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}.student-method summary{font-weight:bold;cursor:pointer;color:var(--accent-dark)}.student-method li{margin:8px 0}@media(max-width:540px){.student-work{padding:18px}.student-work .btn{width:100%}}
+
+.prima-publication{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start}.prima-cover{width:100%;aspect-ratio:210/297;background:var(--soft);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;gap:8px;color:var(--accent-dark)}.prima-cover img{display:block;width:100%;height:auto}.prima-cover svg{width:36px;height:36px}.prima-cover span{font-size:12px;color:var(--muted)}.prima-method h4{font-size:1rem;margin:20px 0 6px}.prima-method p{margin-top:7px}.prima-method dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0}.prima-method dt{font-weight:bold}.prima-method dd{margin:0}.prima-method .method-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}.prima-method .method-table th,.prima-method .method-table td{padding:9px;border:1px solid var(--line);text-align:left}.prima-method .method-table td:last-child,.prima-method .method-table th:last-child{text-align:right}.prima-method .method-task{background:var(--soft);border-left:3px solid var(--accent);padding:14px 18px;margin:12px 0}@media(max-width:540px){.prima-publication{grid-template-columns:100px minmax(0,1fr);gap:12px}.prima-cover{padding:8px}.prima-cover svg{width:28px;height:28px}.prima-method dl{grid-template-columns:1fr;gap:2px}.prima-method dd{margin-bottom:8px}}
 </style>
 </head>
 <body><a class="skip" href="#content">Přeskočit na obsah</a>
@@ -65,6 +67,87 @@
     </details>
   </article>
   <div class="notice"><h3>Jak spustit Blooket</h3><p style="margin-top:8px">Učitel nebo jiný moderátor se přihlásí do aplikace Blooket, otevře sadu otázek a zvolí <strong>Host</strong>. Poté vybere herní režim a nastaví jeho parametry. Žáci se k živé hře připojí na <a href="https://play.blooket.com/" target="_blank" rel="noopener">play.blooket.com</a> pomocí kódu, QR kódu nebo odkazu od učitele; vlastní účet nepotřebují. <a href="https://help.blooket.com/hc/en-us/articles/15984215236503-How-to-Host-a-Blooket-Game" target="_blank" rel="noopener">Návod pro učitele ↗</a></p></div>
+
+  <article class="student-work" id="prima-publikace" aria-labelledby="prima-title">
+    <div class="prima-publication">
+      <!-- Po dodání obálky nahraďte obsah prvku prima-cover obrázkem: <img src="assets/bezpecne-v-siti-ocima-primanu.webp" alt="Obálka publikace Bezpečně v síti očima primánů" loading="lazy" decoding="async">. -->
+      <div class="prima-cover">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V5c-3-1-7-1-10 2zm0 0v15"/></svg>
+        <span>Náhled obálky připravujeme</span>
+      </div>
+      <div>
+        <p class="eyebrow">Žákovská tvorba · Prima · 2026</p>
+        <h3 id="prima-title">Bezpečně v síti očima primánů</h3>
+        <p><strong>Plakáty a komiksy o kyberbezpečnosti</strong></p>
+        <p>Kolekce 25 originálních žákovských prací zachycuje nástrahy digitálního světa očima nejmladších žáků našeho gymnázia. Prostřednictvím vlastních ilustrací a příběhů předávají své poznatky o bezpečném chování na internetu ostatním.</p>
+        <p><strong>Autor:</strong> Prima · Městské víceleté gymnázium Klobouky u Brna</p>
+        <!-- Po dodání veřejného odkazu OneDrive nahraďte následující stav odkazem: <a class="btn" href="VEŘEJNÝ_ODKAZ_ONEDRIVE" target="_blank" rel="noopener noreferrer">Prohlédnout publikaci (PDF) ↗</a>. -->
+        <div class="actions"><span class="small" id="prima-pdf-status">Elektronická publikace (PDF) – odkaz připravujeme.</span></div>
+      </div>
+    </div>
+    <details class="student-method prima-method">
+      <summary>Metodika pro pedagogy – tvorba plakátů a komiksů</summary>
+      <h4>1. Anotace a základní informace</h4>
+      <p>Aktivita propojuje kybernetickou bezpečnost, kritické myšlení a kreativní výtvarnou tvorbu. Žáci zpracují vybrané riziko digitálního prostředí tak, aby mu porozuměli a dokázali ostatním předat konkrétní doporučení pro bezpečné chování.</p>
+      <dl>
+        <dt>Cílová skupina</dt><dd>5.–7. ročník ZŠ a odpovídající ročníky víceletých gymnázií</dd>
+        <dt>Časová dotace</dt><dd>Doporučeně 3 × 45 minut</dd>
+        <dt>Předměty</dt><dd>Informatika, výtvarná výchova, výchova k občanství, prevence</dd>
+        <dt>Forma práce</dt><dd>Individuálně, ve dvojicích nebo malých skupinách</dd>
+        <dt>Pomůcky</dt><dd>Papír A3, výtvarné potřeby, ověřené informační zdroje</dd>
+        <dt>Výstup</dt><dd>Autorský plakát nebo komiks a jeho krátké představení</dd>
+      </dl>
+      <h4>2. Vzdělávací cíle</h4>
+      <p>Žák rozpozná vybrané riziko internetu, vysvětlí jeho princip a varovné signály, navrhne bezpečnou reakci, ověří informace, předá je srozumitelným obrazovým sdělením a ví, na koho se v případě ohrožení obrátit.</p>
+      <h4>3. Doporučená témata</h4>
+      <ul class="list">
+        <li>Phishing, podvodné zprávy, falešné odkazy a QR kódy.</li>
+        <li>Falešné profily, manipulace, kybergrooming a nebezpečná komunikace s neznámými lidmi.</li>
+        <li>Kyberšikana, vydírání a možnosti vyhledání pomoci.</li>
+        <li>Ochrana osobních údajů, účtů a hesel; vícefaktorové ověřování.</li>
+        <li>Podvody v online hrách, falešné odměny a finanční podvody.</li>
+      </ul>
+      <h4>4. Doporučený průběh výuky</h4>
+      <ol class="list">
+        <li><strong>Motivace (15 min):</strong> Zahajte diskusi pomocí modelové situace, videa nebo kvízu z portálu <a href="https://bezpecnevsiti.cz/" target="_blank" rel="noopener noreferrer">Bezpečně v síti</a>. Žáci nemusí sdílet vlastní citlivé zkušenosti.</li>
+        <li><strong>Výběr tématu a ověření informací (20 min):</strong> Žáci zjistí, jak hrozba funguje, jak ji rozpoznat, jak jí předcházet a jak reagovat. Využijte například <a href="https://bezpecnevsiti.cz/pro-ucitele" target="_blank" rel="noopener noreferrer">materiály pro učitele</a> nebo <a href="https://bezpecnevsiti.cz/kvizy" target="_blank" rel="noopener noreferrer">tematické kvízy</a>.</li>
+        <li><strong>Návrh (10 min):</strong> Žáci připraví scénář komiksu nebo koncept plakátu. Učitel ověří věcnou správnost navržené rady.</li>
+        <li><strong>Výtvarná tvorba (60 min):</strong> Žáci zpracují vlastní sdělení na papír A3. Techniku i styl volí samostatně. Učitel konzultuje obsah a srozumitelnost, nikoli výtvarnou dokonalost.</li>
+        <li><strong>Prezentace a reflexe (30 min):</strong> Žáci představí práce ve třídě nebo formou galerijní procházky. Spolužáci vysvětlí, co se naučili, a navrhují další bezpečné postupy.</li>
+      </ol>
+      <p>Pokud je aktivita rozložena do více týdnů, lze v každém týdnu zařadit krátké opakování s materiály portálu Bezpečně v síti.</p>
+      <h4>5. Zadání pro žáky</h4>
+      <div class="method-task"><strong>Staň se průvodcem bezpečným internetem!</strong>
+        <p>Vytvoř plakát nebo komiks, který ostatním pomůže rozpoznat nebezpečí v digitálním světě. Ukaž, jak nebezpečná situace vzniká, podle čeho poznáme, že něco není v pořádku, jak správně reagovat a na koho se obrátit o pomoc. Tvůj výtvor by měl být srozumitelný i člověku, který danou hrozbu nezná. Příběh může být zcela vymyšlený. Fantazii, humoru a výtvarné technice se meze nekladou; důležité je věcně správné a užitečné sdělení.</p>
+      </div>
+      <h4>6. Hodnocení a zpětná vazba</h4>
+      <p>Upřednostněte porozumění problematice před výtvarným talentem. Následující bodování je volitelné a lze je nahradit slovní formativní zpětnou vazbou.</p>
+      <table class="method-table"><thead><tr><th scope="col">Kritérium</th><th scope="col">Max. bodů</th></tr></thead><tbody>
+        <tr><td>Porozumění kybernetické hrozbě</td><td>3</td></tr>
+        <tr><td>Věcná správnost informací</td><td>3</td></tr>
+        <tr><td>Vhodné řešení nebo prevence</td><td>3</td></tr>
+        <tr><td>Srozumitelnost sdělení</td><td>3</td></tr>
+        <tr><td>Samostatnost a kreativita</td><td>2</td></tr>
+        <tr><td>Představení vlastní práce</td><td>1</td></tr>
+      </tbody><tfoot><tr><th scope="row">Celkem</th><td><strong>15</strong></td></tr></tfoot></table>
+      <h4>7. Reflexe a ověření přínosu</h4>
+      <p>Na začátku a na konci aktivity nechte žáky stručně vyřešit obdobnou modelovou situaci (např. podezřelá zpráva požadující heslo). Porovnejte, zda nově dokážou pojmenovat varovné znaky, bezpečnou reakci a zdroj pomoci. K závěrečné diskusi nebo krátkému anonymnímu dotazníku využijte otázky:</p>
+      <ul class="list">
+        <li>Co nového ses při tvorbě dozvěděl/a?</li>
+        <li>Které riziko nebo doporučení tě překvapilo?</li>
+        <li>Co ses naučil/a z prací spolužáků?</li>
+        <li>Co bys změnil/a ve svém chování na internetu?</li>
+        <li>Na koho se obrátíš, pokud tě někdo online ohrozí?</li>
+      </ul>
+      <h4>8. Metodické a bezpečnostní zásady</h4>
+      <p>Zachovejte autentický rukopis žáků. Nevyžadujte sdílení osobních negativních zkušeností, skutečných hesel, kontaktů či citlivých zpráv. Používejte fiktivní příklady a neotvírejte podezřelé odkazy. Při ohrožení dítěte postupujte podle školních preventivních pravidel. Před publikováním prověřte osobní údaje, věcnou správnost doporučení a oprávnění ke zveřejnění žákovských děl. Ukázkové práce nejsou samy o sobě ověřenou odbornou příručkou; případné nepřesnosti využijte k diskusi.</p>
+      <h4>9. Další využití a udržitelnost</h4>
+      <p>Plakáty lze vystavit ve škole, použít při vrstevnickém vzdělávání, preventivních programech či diskusi v dalších třídách. Elektronická publikace umožňuje sdílet výstupy s rodiči a inspirovat pedagogy jiných škol. Při opakování aktivity lze vytvářet nové ročníkové kolekce.</p>
+      <h4>10. Příklad z praxe</h4>
+      <p>V roce 2026 vytvořili žáci primy Městského víceletého gymnázia Klobouky u Brna kolekci 25 plakátů a komiksů o kyberbezpečnosti. Doporučená časová dotace a hodnocení uvedené výše představují návrh pro další využití, nikoli záznam skutečného průběhu výuky.</p>
+      <p class="small">Metodika vznikla v návaznosti na projekt O2 Bezpečně v síti realizovaný za finanční podpory Nadace O2 v grantovém programu O2 Chytrá škola.</p>
+    </details>
+  </article>
 </section>
 </div></div>
 <div class="page" data-page="verejnost" hidden><div class="wrap section"><div class="crumb"><a href="../">Digitální studovna</a> / <a href="#uvod">Digitální bezpečnost</a> / Pro veřejnost</div><div class="subheading"><h1>Pro rodiče a veřejnost</h1><p>Bezpečnost v digitálním světě se týká všech generací.</p></div><div class="grid"><article class="tile"><h3>Děti a internet</h3><p>Doporučení pro rodiče, pravidla v rodině a prevence rizik.</p><a href="https://bezpecnevsiti.cz/pro-rodice" target="_blank" rel="noopener">Praktické rady ↗</a></article><article class="tile"><h3>Umělá inteligence</h3><p>Jak přistupovat k obsahu vytvořenému AI.</p><a href="https://bezpecnevsiti.cz/tema/umela-inteligence" target="_blank" rel="noopener">Zjistit více ↗</a></article><article class="tile"><h3>Ověřování informací</h3><p>Jak nenaletět manipulaci, podvrženým videím nebo hoaxům.</p><a href="https://bezpecnevsiti.cz/tema/fake-news-deepfake-a-hoaxy" target="_blank" rel="noopener">Zjistit více ↗</a></article></div></div></div>
