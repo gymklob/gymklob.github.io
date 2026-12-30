@@ -1,0 +1,944 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI kompas | Digitální studovna</title><style>
+:root{--accent:#285a67;--dark:#20464f;--ink:#24282b;--muted:#586168;--line:#dce1e3;--soft:#f3f5f5;--paper:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}a{color:var(--dark);text-underline-offset:3px}a:hover{text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #aa6700;outline-offset:3px}button,input,textarea,select{font:inherit}button,.button{background:white;border:1px solid #9faeb1;color:var(--dark);padding:10px 15px;border-radius:4px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.button:hover{background:#e8f0f0}button:disabled{opacity:.55;cursor:not-allowed}.primary{background:var(--dark);color:white;border-color:var(--dark)}.primary:hover{background:#18383f;color:white}.wrap{max-width:1120px;padding:0 24px;margin:auto}.skip{position:absolute;top:-200px;left:8px;background:white;padding:10px}.skip:focus{top:8px;z-index:5}header,footer{background:var(--soft);border-block:1px solid var(--line)}.top{display:flex;justify-content:space-between;align-items:center;padding-block:12px;gap:12px;font-size:13px;font-weight:bold}.hero{padding:48px 0 38px;display:grid;grid-template-columns:1.75fr 1fr;align-items:center;gap:35px;border-bottom:1px solid var(--line)}h1,h2,h3,p{margin:0}p{margin-top:10px}h1{font-size:clamp(3rem,8vw,5.5rem);letter-spacing:-.06em;line-height:1.05}h1 span{color:#b16b17}h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.035em}h3{font-size:1.14rem;line-height:1.35}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:var(--accent);margin-bottom:10px}.lead{font-size:clamp(1.2rem,2.5vw,1.6rem);color:var(--dark);font-weight:bold;line-height:1.35}.hero .button{margin-top:22px}.compass{text-align:center;color:var(--accent)}.compass svg{width:min(100%,240px);display:block;margin:auto}.compass p{font-size:14px;letter-spacing:.06em}.nav{display:flex;gap:8px 18px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}.nav a{font-size:14px;font-weight:bold;text-decoration:none;padding:5px 0}.nav a:hover{text-decoration:underline}.section{padding:35px 0;border-bottom:1px solid var(--line)}.muted,.small{color:var(--muted)}.small{font-size:13px}.panel{margin-top:20px;border:1px solid var(--line);border-top:3px solid var(--accent);padding:24px;background:#fff}.settings{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-weight:bold;margin:10px 0 5px}select,input:not([type=checkbox]):not([type=radio]),textarea{width:100%;display:block;padding:9px 10px;background:white;border:1px solid #9faeb1;border-radius:4px;color:var(--ink);margin-top:5px}textarea{resize:vertical}.tip{background:var(--soft);padding:12px 15px;border-left:3px solid var(--accent);font-size:15px;margin:12px 0}.meter{margin:23px 0}.meter-head{display:flex;justify-content:space-between;gap:10px;font-size:14px}.meter-head span{color:var(--muted)}progress{width:100%;height:12px;accent-color:var(--accent);display:block;margin-top:8px}.phase{padding:20px 0;border-top:1px solid var(--line)}.phase-title{display:flex;gap:12px;align-items:center}.num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e6efef;color:var(--dark);font-weight:bold;flex:none}.phase p{color:var(--muted);font-size:14px;margin:5px 0 12px}.check-row{display:grid;grid-template-columns:minmax(0,1fr) 155px;gap:12px;align-items:center;border-bottom:1px solid #edf0f0;padding:8px 0}.check-row label{margin:0;font-weight:normal}.check-row select{margin:0;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.save{font-size:14px;font-weight:normal}input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;height:18px;vertical-align:middle;flex:none}.grid3,.prompt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:20px}.signal{padding:19px;border:1px solid var(--line);border-top:4px solid}.green{border-top-color:#22804c}.amber{border-top-color:#b67b1d}.red{border-top-color:#a63d3d}.signal p{font-size:15px}.quiz .meta{font-size:13px;font-weight:bold;color:var(--muted);margin-bottom:12px}.quiz fieldset{margin:12px 0;border:0;padding:0;min-width:0}.quiz legend{font-weight:bold;margin:8px 0}.option{display:flex;gap:12px;align-items:start;border:1px solid var(--line);padding:12px;font-weight:normal;cursor:pointer;margin:8px 0;border-radius:4px}.option:has(input:checked){background:#e7f0f0;border-color:var(--accent)}.option input{margin-top:3px}.feedback{padding:14px;border:1px solid var(--line);background:var(--soft)}.feedback strong{color:var(--dark)}.filter{max-width:300px;margin-top:18px}.prompt-card{padding:17px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:start;gap:8px}.prompt-card p{margin:0;font-size:14px}.prompt-card blockquote{margin:0;background:var(--soft);padding:12px;font-size:15px;flex:1}.prompt-card .small{font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.04em}.prompt-card button{margin-top:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--soft);padding:15px}details{border:1px solid var(--line);padding:16px;margin-top:12px}summary{cursor:pointer;font-weight:bold;color:var(--dark)}details h3{margin-top:18px}li{margin:7px 0}.sources a{overflow-wrap:anywhere}.footer{display:flex;justify-content:space-between;gap:25px;padding-block:26px;font-size:14px}.footer img{object-fit:contain;display:block}.footer p{margin-top:4px}#toast{position:fixed;bottom:15px;right:15px;max-width:calc(100% - 30px);background:var(--dark);color:white;padding:10px 15px;border-radius:4px;box-shadow:0 2px 8px #0002;z-index:3}#toast:empty{display:none}#print-area,[hidden]{display:none!important}@media(max-width:820px){.grid3,.prompt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:570px){.wrap{padding-inline:15px}.hero{grid-template-columns:1fr;padding-top:28px}.compass{display:none}.settings,.grid3,.prompt-grid{grid-template-columns:1fr}.panel{padding:15px}.check-row{grid-template-columns:1fr;gap:3px}.check-row select{max-width:200px}.footer{flex-direction:column}.top span{display:none}.actions button{flex:1 1 auto}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{@page{size:A4;margin:13mm}body{font-size:10pt;background:white}body.printing>*:not(#print-area){display:none!important}body.printing #print-area{display:block!important}#print-area h1{font-size:22pt;letter-spacing:normal}#print-area h2{font-size:13pt;margin-top:8pt}#print-area p{margin-top:3pt}#print-area .print-phase{break-inside:avoid}#print-area .print-row{display:flex;justify-content:space-between;gap:10pt;border-bottom:1px solid #ddd;padding:3pt 0}#print-area .print-row span:last-child{flex:none;font-weight:bold}#print-area footer{margin-top:10pt;padding-top:6pt;background:white;font-size:8pt;display:flex;align-items:center;justify-content:space-between;gap:10pt}#print-area img{width:105px;height:auto}#print-area pre{background:white;padding:0}body:not(.printing) .nav,body:not(.printing) button{display:none}}
+
+
+:root{--accent:#285a67;--dark:#20464f;--ink:#222c30;--muted:#46565c;--soft:#f4f8f7;--line:#cbd7d7}html{scroll-padding-top:115px}body{font-size:17px}.small,.eyebrow,.meta,.prompt-card .small,.phase p,.meter-head,.nav a,.top,.footer,.save{font-size:15px!important}.eyebrow{letter-spacing:.08em}.nav{position:sticky;top:0;z-index:4;background:white;border-bottom:1px solid var(--line);display:block;padding:8px 0;box-shadow:0 4px 8px #20464f0b}.navlinks{display:flex;gap:4px 15px;flex-wrap:wrap}.navlinks a{padding:9px 5px;min-height:44px;display:inline-flex;align-items:center}.navstatus{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--muted);gap:10px}.navstatus a{padding:8px 6px}.navstatus a:hover{text-decoration:underline}.panel,.prompt-card,.signal,.mini{border-radius:10px}.panel{box-shadow:0 4px 16px #20464f07}.intro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}.mini{background:#f4f8f7;border:1px solid var(--line);padding:16px}.symbol{display:grid;place-items:center;width:34px;height:34px;background:#dcebea;color:var(--dark);border-radius:50%;font-weight:bold;font-size:20px;margin-bottom:9px}.mini p{font-size:16px}.check-row{display:block;padding:13px 0}.check-row legend{font-weight:normal;padding:0;max-width:100%;margin-bottom:8px}.check-row fieldset{margin:0;border:0;padding:0;min-width:0}.choices{display:flex;flex-wrap:wrap;gap:7px}.choice{position:relative;display:flex;gap:8px;align-items:center;min-height:46px;padding:8px 12px;border:1px solid #879b9d;border-radius:7px;margin:0;font-size:15px;font-weight:600;background:white;cursor:pointer}.choice:has(input:checked){background:#dcebea;border:2px solid var(--dark);padding:7px 11px}.choice:has(input:focus-visible){outline:3px solid #aa6700;outline-offset:3px}.choice input{margin:0;width:19px;height:19px}.skipped{color:var(--muted);font-size:15px;padding:8px 10px;background:var(--soft);border-radius:5px}.selfmark{padding:12px;background:#e8f4eb;border:1px solid #a2c6ac;border-radius:7px;font-size:16px}.signal.green{background:#f2f8f2}.signal.amber{background:#fffaf0}.signal.red{background:#fff5f4}.model{white-space:pre-wrap;background:#f4f8f7;border-left:3px solid #547e83;padding:14px;margin:14px 0}.option{min-height:50px;align-items:center}.quiz .feedback{border-radius:7px}.quiz button,button,.button,select{min-height:44px}.prompt-card blockquote{font-size:16px}.prompt-card p{font-size:15px}.tag-work{background:#e8f1f0;color:var(--dark);padding:4px 9px;border-radius:6px;font-size:15px;font-weight:bold}.new-content{color:var(--muted);font-size:15px}.quiz fieldset,.panel fieldset{min-width:0}.quiz h3:focus{outline:none}.quiz h3:focus-visible{outline:2px solid #aa6700}.footer img{max-width:100%}.copy-fallback{position:fixed;left:12px;top:15px;width:calc(100% - 24px);z-index:12;background:white;border:2px solid var(--dark);padding:14px}.copy-fallback textarea{height:130px}#toast{bottom:12px;z-index:8}.hero h1 span{color:#946017}@media(max-width:820px){.intro-grid{grid-template-columns:1fr}.navlinks{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.navlinks a{flex:none}.navstatus{font-size:14px}.navstatus a{font-size:14px!important}}@media(max-width:570px){html{scroll-padding-top:110px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.choice{font-size:14px;min-height:56px;padding:6px;flex-direction:column;text-align:center;justify-content:center;line-height:1.2}.choice:has(input:checked){padding:5px}.choice input{width:18px;height:18px}.actions button{min-height:48px}.navlinks a{padding-inline:7px}.hero h1{font-size:3.3rem}.footer{font-size:15px!important}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}@media print{body:not(.printing) .js-only,body:not(.printing) .nav{display:none!important}body:not(.printing) .hero{padding:0}body:not(.printing) .section{padding:8pt 0}body:not(.printing) .intro-grid{display:block}.small,.phase p,.eyebrow{font-size:10pt!important}#print-area .print-row span:last-child{max-width:35%;white-space:normal;text-align:right}#print-area footer{font-size:8pt!important}}
+[hidden]{display:none!important}.model-line{border:1px solid var(--line);border-radius:8px;padding:12px!important;margin:8px 0;background:#f4f8f7}.model-line:has(input:checked){border:2px solid var(--accent);background:#e5efee}.model-line span{font-size:1.04em}#length-label{margin-top:12px}#record-help{margin-bottom:14px}</style><noscript><style>.js-only,#situace,#overovani,#prompty,#zaznam,#record-link,.navstatus #nav-progress{display:none!important}.nav a[href="#situace"],.nav a[href="#overovani"],.nav a[href="#prompty"]{display:none}</style></noscript></head><body>
+<a class="skip" href="#main">Přeskočit na obsah</a><header><div class="wrap top"><a href="https://gymklob.github.io/digitalni-bezpecnost/">← Digitální studovna / Digitální bezpečnost</a><span>Studenti studentům</span></div></header>
+<main id="main" class="wrap"><section class="hero"><div><div class="eyebrow">Studijní pomůcka • Gymnázium Klobouky u Brna</div><h1>AI kompas<span>.</span></h1><p class="lead">AI jako pomocník při učení, ne jako náhrada vlastního myšlení.</p><p>Ve výuce jsme se studenty hledali způsoby, jak využívat umělou inteligenci bezpečně a smysluplně. AI kompas na tyto návrhy navazuje a převádí je do praktické pomůcky pro ostatní studenty.</p><a class="primary button" href="#jak-ai">Začít ↓</a></div><div class="compass" aria-hidden="true"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="94" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="110" cy="110" r="75" fill="none" stroke="currentColor" stroke-dasharray="2 9" stroke-width="3"/><path d="M110 35 L130 91 L185 110 L130 130 L110 185 L90 130 L35 110 L90 91 Z" fill="#d9e8e9" stroke="currentColor"/><path d="M147 73 L122 122 L73 147 L98 98 Z" fill="#285a67"/><path d="M147 73 L122 122 L98 98 Z" fill="#e6b365"/><circle cx="110" cy="110" r="5" fill="white"/><text x="110" y="23" text-anchor="middle" font-size="12" fill="currentColor">N</text></svg><p>Vlastní směr. Vlastní práce.</p></div></section>
+<nav aria-label="Moduly" class="nav"><div class="navlinks"><a href="#jak-ai">Jak AI funguje</a><a href="#check">Checklist</a><a href="#semafor">Semafor</a><a href="#situace">Situace</a><a href="#overovani">Ověřování</a><a href="#prompty">Prompty</a><a href="#zaznam" id="record-link">Záznam AI</a><a href="#metodika">Pro pedagogy</a></div><div class="navstatus"><span id="nav-progress">Checklist: 0/5</span><a href="#main" aria-label="Zpět nahoru">↑ Nahoru</a></div></nav>
+<section id="jak-ai" class="section"><p class="eyebrow">00 / Než se vydáš na cestu</p><h2>Jak AI funguje a proč se mýlí</h2><p>Jazykový model se učí ze spousty textů. Když odpovídá, postupně odhaduje pravděpodobné další části slov. To, že věta zní přesvědčivě, ještě neznamená, že je pravdivá.</p><div class="intro-grid"><article class="mini"><span aria-hidden="true" class="symbol">?</span><h3>Halucinace</h3><p>AI si může vymyslet například autora a název knihy, která neexistuje. Vždy ověř, zda zdroj najdeš a co skutečně říká.</p></article><article class="mini"><span aria-hidden="true" class="symbol">↔</span><h3>Souhlas není důkaz</h3><p>AI s tebou někdy příliš ochotně souhlasí a pochválí i chybný postup. Tomu se říká podlézavost. Její pochvala není nezávislé hodnocení.</p></article><article class="mini"><span aria-hidden="true" class="symbol">⌕</span><h3>Aktuálnost a zkreslení</h3><p>Bez aktuálního vyhledávání nemusí znát nové informace. I s vyhledáváním může vybírat jednostranné zdroje nebo přebírat předsudky.</p></article></div><p class="tip"><strong>K zamyšlení:</strong> Kdyby ti AI sebejistě řekla něco jiného než učebnice, jak bys zjistil/a, co platí?</p><details><summary>Nejdřív zkus sám/sama – proč to pomáhá?</summary><p>Když pořád používáš navigaci, můžeš si hůř zapamatovat cestu. Podobně může příliš mnoho pomoci AI omezit příležitosti procvičit vlastní myšlení. Říká se tomu kognitivní odlehčení: nástroj přebírá část práce. To může být užitečné, ale při učení si nejdřív zapiš vlastní odhad, pak si vyžádej nápovědu. Chyby i snaha patří k učení.</p></details><details><summary>Bezpečí, soukromí a ohleduplnost</summary><p>Nevkládej do AI jména, fotografie či hlasy spolužáků, hesla, zdravotní nebo rodinné údaje ani neveřejné školní dokumenty. Provozovatel služby může podle nastavení a podmínek údaje uchovávat či dále používat. Pro cvičení zvol smyšlené příklady.</p><p>Mnoho služeb má věková omezení. Používej jen nástroje, které dovolují podmínky služby a které ti povolí škola nebo rodič; při školním úkolu platí pravidla učitele. Tato stránka žádnou AI službu nepotřebuje.</p><p>Provoz AI potřebuje energii a další zdroje. Ne každý dotaz musí jít na AI – někdy stačí učebnice, vlastní výpočet nebo rozhovor.</p><p>AI může pomoci formulovat otázku, ale nenahrazuje kamaráda ani odborníka. Máš-li osobní nebo zdravotní trápení, obrať se na důvěryhodného dospělého, školní poradenské pracoviště nebo kvalifikovaného odborníka.</p></details></section>
+<section id="check" class="section"><p class="eyebrow">01 / Praktická pomůcka</p><h2>Checklist pro tvoje učení</h2><p>Tohle je tvoje pomůcka. Vyber, co už máš vyřešené, a k ostatnímu se můžeš vrátit vlastním tempem.</p><div class="panel js-only"><div class="settings"><label>Úroveň<select id="mode"><option value="young">Mladší žáci (prima až kvarta)</option><option value="older">Starší žáci (kvinta až oktáva)</option></select></label><label>Na čem pracuješ?<select id="context"></select></label></div><label id="length-label" hidden>Rozsah checklistu<select id="check-length"><option value="quick">Rychlý (6 bodů)</option><option value="full">Rozšířený (20 bodů)</option></select></label><p class="small">Při změně typu úkolu se tě nejdřív zeptáme na potvrzení. Pokud změnu potvrdíš, volby checklistu i připomínka „Zkontroloval/a jsem zdroj“ se v obou věkových úrovních vymažou a pravidla učitele se vrátí na „Zatím nevím“. Mladší a starší úroveň mají vlastní volby; rychlý a rozšířený checklist pro starší sdílejí společné body. Pro další úkol stejného typu použij „Začít znovu“.</p><p id="age-tip" class="tip"></p><p id="context-tip" class="tip"></p><label>Pravidla učitele pro tento úkol<select id="rule"><option value="unknown">Zatím nevím</option><option value="allowed">AI je povolena v rámci zadání</option><option value="limited">AI je povolena omezeně</option><option value="forbidden">AI není povolena</option></select></label><p class="tip" id="rule-tip" role="status"></p><div class="meter"><div class="meter-head"><strong id="progress-text"></strong><span>stav reflexe</span></div><progress id="progress" max="5" value="0" aria-label="Posouzené body checklistu"></progress></div><p id="status-help" class="small"><strong>Mám:</strong> bod mám vyřešený. <strong>Ještě ověřím:</strong> potřebuji se k němu vrátit. <strong>Netýká se:</strong> bod pro tento úkol neplatí. Před odevzdáním se vrať k položkám „Ještě ověřím“ i k těm bez volby.</p><div id="checklist" aria-describedby="status-help"></div><p class="tip" id="check-summary" role="status"></p><label class="selfmark"><input type="checkbox" id="source-mark"> Zkontroloval/a jsem zdroj – moje vlastní připomínka</label><div class="actions"><button class="primary" id="print-check">Vytisknout / PDF</button><button id="download-check">Stáhnout přehled (.txt)</button><button id="copy-check">Kopírovat</button><button id="reset-check">Začít znovu</button></div><label class="save"><input type="checkbox" id="save"> Uložit stav checklistu jen v tomto prohlížeči</label><p class="small">Výchozí stav: ukládání vypnuté. Po zavření stránky se neuložené odpovědi ztratí. Uložený checklist zůstává v tomto prohlížeči; na sdíleném zařízení ukládání nezapínej. Vypnutí ukládání nebo reset smaže uložený stav. Záznam o AI ani odpovědi v trenažérech se neukládají.</p></div><noscript><div class="panel"><h3>Checklist k vytištění (bez JavaScriptu)</h3><p>U každého bodu si označ Mám / Ještě ověřím / Netýká se. Pokud AI není povolena, přeskoč body 2 a 3, které se vztahují pouze k jejímu použití.</p><ol><li>□ Zjistil/a jsem, co učitel dovoluje, a nejdřív jsem to zkusil/a sám/sama.</li><li>□ Použil/a jsem jen povolený nástroj a požádal/a o nápovědu místo hotového úkolu.</li><li>□ Do AI jsem nedal/a soukromé údaje, fotky, hlasy ani hesla.</li><li>□ Zkontroloval/a jsem důležité informace a umím výsledek vysvětlit vlastními slovy.</li><li>□ Dodržel/a jsem zadání, uvedl/a zdroje a řekl/a, jak jsem AI použil/a, pokud jsem ji využil/a.</li></ol><p>Vytiskni tuto stránku z nabídky prohlížeče. Semafor najdeš níže.</p></div></noscript></section>
+<section id="semafor" class="section"><div class="eyebrow">02 / Rozhodování</div><h2>Semafor využívání AI</h2><p>Barva není univerzální školní pravidlo. Vždy záleží na účelu, zadání a dohodě s učitelem.</p><div class="grid3"><article class="signal green"><h3>Obvykle vhodné</h3><p>Pokud je to povoleno: nápověda, vysvětlení, procvičování, zpětná vazba na vlastní řešení.</p></article><article class="signal amber"><h3>Záleží na zadání</h3><p>Generování osnovy, přepis textu, překlad, návrh kódu či obrázku. Předem ověř rozsah povolené pomoci.</p></article><article class="signal red"><h3>Nevhodné</h3><p>Vydávání nepovoleného AI výstupu za vlastní výkon, obcházení pravidel, vkládání důvěrných dat, falešné citace.</p></article></div><div class="tip"><strong>Rychlý test před odevzdáním:</strong><ol><li>Dokážu výsledek vysvětlit bez AI?</li><li>Kdyby učitel viděl celý můj postup, odpovídal by jeho pravidlům?</li><li>Ověřil/a jsem důležitá fakta a dokážu popsat, co jsem vytvořil/a sám/sama?</li></ol></div></section>
+<section id="situace" class="section"><div class="eyebrow">03 / Trenažér</div><h2>Kdy už je to moc?</h2><p class="muted">Vyber postup a potom si přečti vysvětlení. Některé situace mají více obhajitelných možností; rozhoduje kontext.</p><div id="situation-box" class="panel quiz"></div></section>
+<section id="overovani" class="section"><div class="eyebrow">04 / Kritické myšlení</div><h2>Nevěř jen přesvědčivé odpovědi</h2><p class="muted">Nejdřív označ slabé místo v modelové odpovědi. Řešení se zobrazí až po tvém výběru.</p><div id="verify-box" class="panel quiz"></div><div class="tip">Postup: vyber ověřitelné tvrzení → najdi původní nebo nezávislý zdroj → porovnej obsah a datum → oprav nebo vyřaď neověřenou informaci. Stejný chatbot není nezávislé ověření.</div></section>
+<section id="prompty" class="section"><div class="eyebrow">05 / Studijní nástroje</div><h2>Prompty, které tě učí</h2><p class="muted">Nejdřív si zapiš vlastní odhad nebo postup. Pak vyber zadání podle toho, co chceš trénovat. Zástupné texty v hranatých závorkách nahraď vlastními bezpečnými údaji. Použij jen povolený nástroj.</p><label class="filter">Oblast<select id="prompt-filter"><option value="all">Všechny oblasti</option></select></label><div class="panel js-only" id="repair-prompt"><h3>Oprav špatný prompt</h3><p id="repair-count" class="meta"></p><p class="model" id="repair-bad"></p><p>Jak zadání upravíš, aby ti pomohlo učit se?</p><fieldset><legend>Vyber variantu</legend><div id="repair-options"></div></fieldset><div class="actions"><button id="repair-confirm" type="button" class="primary" disabled>Zobrazit vysvětlení</button><button id="repair-next" type="button" disabled>Další prompt</button></div><div id="repair-feedback" class="feedback" role="status" hidden></div><label>Nebo si napiš vlastní verzi (neposílá se do AI)<textarea id="repair-own" rows="3" maxlength="600" placeholder="Nejdřív zkusím…"></textarea></label><fieldset id="repair-guide" class="tip"><legend>Moje sebekontrola (3 kroky)</legend><div id="repair-criteria"></div><p class="small">Označ jen body, které ve své verzi opravdu najdeš. Text se nikam neposílá ani automaticky nehodnotí. Nepoužívej osobní údaje.</p><p id="repair-review-status" role="status" class="small"></p></fieldset></div><div id="prompt-list" class="prompt-grid"></div></section>
+<section id="zaznam" class="section"><div class="eyebrow">06 / Transparentnost</div><h2>Jak jsem využil/a AI</h2><p>Vytvoř stručný záznam pro sebe nebo pro učitele. Vyplň pouze pravdivé informace. Nezadávej jména, osobní údaje ani neveřejné texty.</p><div class="panel"><p class="tip" id="record-help"></p><form id="record"><label id="record-advanced">Rozsah záznamu<select id="record-kind"><option value="short">Stručný</option><option value="full">Podrobný</option></select></label><div class="settings" id="record-extra-top"><label>Nástroj (případně model)<input id="tool" placeholder="např. školou schválený chatbot" maxlength="120"></label><label>Účel<select id="purpose"><option value="">Vyber účel</option><option>Vysvětlení učiva</option><option>Nápověda nebo konzultace</option><option>Zpětná vazba</option><option>Jazyková kontrola</option><option>Návrh struktury</option><option>Programování</option><option>Jiný účel</option></select></label></div><label>Co přesně AI vytvořila nebo navrhla?<textarea id="scope" rows="3" maxlength="600" placeholder="Např. navrhla otázky k opakování, nikoli text práce."></textarea></label><label>Co jsem udělal/a samostatně?<textarea id="own" rows="3" maxlength="600"></textarea></label><label id="record-extra-bottom">Jak jsem výstup ověřil/a a upravil/a?<textarea id="verified" rows="3" maxlength="600"></textarea></label><div class="actions"><button type="submit" class="primary">Vytvořit záznam</button><button type="reset">Vymazat</button></div></form><div id="record-result" hidden><h3>Můj záznam</h3><pre id="record-output"></pre><h3>Stručná deklarace do práce</h3><p class="small">Pro patičku práce nebo školní LMS. Před vložením si ji přečti a případně zkrať.</p><pre id="record-sentence"></pre><p class="small">Záznam nenahrazuje citace zdrojů ani další požadavky učitele.</p><div class="actions"><button id="download-record" type="button">Stáhnout (.txt)</button><button id="copy-record">Kopírovat celý záznam</button><button id="copy-sentence" type="button">Kopírovat větu do práce</button><button id="print-record">Vytisknout / PDF</button></div></div></div></section>
+<section id="metodika" class="section"><div class="eyebrow">Pro pedagogy</div><h2>Metodika a zdroje</h2><details><summary>Jak AI kompas využít ve výuce</summary><p><strong>Cílová skupina:</strong> prima–kvarta v mladším režimu, kvinta–oktáva ve starším režimu. <strong>Čas:</strong> 5–10 minut před odevzdáním, 45 minut pro samostatnou lekci. <strong>Pomůcky:</strong> počítač/mobil nebo vytištěný checklist. Skutečný chatbot není nutný.</p><h3>Cíle</h3><ul><li>Žák rozliší povolenou pomoc od nepovoleného nahrazení vlastní práce.</li><li>Navrhne bezpečný prompt, který podporuje samostatné řešení.</li><li>Ověří modelové tvrzení a vysvětlí, proč stejný chatbot není nezávislý zdroj.</li><li>Vysvětlí vlastní podíl na práci a transparentně zaznamená využití AI.</li></ul><p><strong>Návaznost:</strong> digitální kompetence, kompetence k učení, řešení problémů a komunikativní kompetence RVP gymnázií; kritická práce s informacemi. Konkrétní zařazení do ŠVP určí vyučující.</p><h3>Scénář 45 minut</h3><ol><li>5 min: žáci diskutují, kdy jim AI pomáhá a kdy už pracuje místo nich.</li><li>8 min: společné vyjasnění pravidel učitele a práce se semaforem.</li><li>12 min: ve dvojicích pět modelových situací; obhajoba zvolených postupů.</li><li>10 min: trenažér ověřování; každý tým vysvětlí jeden postup nezávislé kontroly.</li><li>5 min: výběr a úprava studijního promptu nebo záznamu AI pro vlastní úkol.</li><li>5 min: exit ticket: jedno pravidlo, jeden způsob ověření, jedna věc, kterou žák zvládne bez AI.</li></ol><p><strong>Diferenciace:</strong> mladším žákům nabídněte mladší režim a konkrétní situaci; starší žáci obhajují hraniční případy a hodnotí zdroje. Bez techniky použijte vytištěný checklist a příklady přečtěte nahlas. <strong>Evaluace:</strong> porovnejte anonymní vstupní a závěrečné odpovědi na stejné modelové situace; sledujte kvalitu zdůvodnění, nikoli počet zaškrtnutých polí. Checklist nechte žákům jako jejich vlastní pomůcku; nevyžadujte sdílení jejich voleb ani prohlížení historie chatbotu.</p><h3>Rozhovor bez dohledu</h3><p>Nechte žáky pojmenovat cíl úlohy a porovnat dva způsoby pomoci. Předem vyjasněte povolený rozsah, například nápověda ano, hotový text ne. Nechte je soukromě projít checklist, diskutujte o fiktivních situacích, ne o osobních přiznáních. Odpovědi se nesbírají.</p><h3>Anonymní reflexe před a po lekci</h3><p>Položte před výukou i na konci stejné tři otázky na papír bez jména: (1) Jak bys využil/a AI, když se zasekneš u úlohy? (2) Jak poznáš, zda zdroj doporučený AI existuje? (3) Kdy se musíš nejprve zeptat učitele? Porovnejte souhrnné počty odpovědí, které obsahují vlastní pokus, nezávislé ověření a respekt k zadání. Sledujte i zdůvodnění; nejde o známkování jednotlivců.</p><p class="small">Technická poznámka: originální logo O2 se na gymklob.github.io načítá z projektové stránky stejného původu. Při offline otevření nebo na jiné doméně zůstává textové označení podpory; funkce aplikace i tisk fungují nezávisle na logu.</p><p>Pro seminární práce využijte také <a href="https://gymklob.github.io/seminarni-prace-a-soc/">školní metodické materiály</a>.</p></details>
+<details><summary>Použité zdroje a literatura</summary><p>Obsah aplikace je autorská didaktická syntéza vycházející z níže uvedených podkladů; modelové situace a prompty jsou vytvořené pro tuto pomůcku. Odkazy převzaty z původní verze (30. 12. 2026).</p><ol class="sources"><li>MIAO, Fengchun; SHIOHIRA, Kelly a LAO, Natalie. <i>AI competency framework for students.</i> Online. UNESCO, 2024. Dostupné z: <a href="https://www.unesco.org/en/articles/ai-competency-framework-students">UNESCO – kompetence studentů</a>. [cit. 2026-12-30]. Podklad pro vlastní odpovědnost, etiku a kompetence.</li><li>MIAO, Fengchun a HOLMES, Wayne. <i>Guidance for generative AI in education and research.</i> Online. UNESCO, 2023. Dostupné z: <a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research">UNESCO – generativní AI ve vzdělávání</a>. [cit. 2026-12-30]. Podklad pro lidskou kontrolu a ochranu soukromí.</li><li>NÁRODNÍ PEDAGOGICKÝ INSTITUT ČR. <i>FAQ Umělá inteligence | Gymnázium.</i> Online. Dostupné z: <a href="https://digitalizace.rvp.cz/g/napric-predmety/ai/faq-umela-inteligence">Digitalizace ve vzdělávání</a>. [cit. 2026-12-30]. Podklad pro školní kontext a etické otázky.</li><li>EVROPSKÁ KOMISE. <i>Etické pokyny pro využívání umělé inteligence a dat ve výuce a vzdělávání pro pedagogy.</i> Online. Dostupné z: <a href="https://learning-corner.learning.europa.eu/learning-materials/use-artificial-intelligence-ai-and-data-teaching-and-learning_cs">Learning corner</a>. [cit. 2026-12-30]. Podklad pro odpovědné rozhodování.</li></ol></details><details><summary>Kam dál – pro studenty a učitele</summary><p><a href="https://bezpecnevsiti.cz/">Bezpečně v síti</a> – materiály, kvízy a témata digitální bezpečnosti.</p><p><a href="https://gymklob.github.io/seminarni-prace-a-soc/">Seminární práce a SOČ</a> – školní doporučení pro práci se zdroji a vlastní text.</p><p><a href="https://learning-corner.learning.europa.eu/learning-materials/digital-education-guides_cs">Pokyny k digitálnímu vzdělávání (EU)</a> – další příručky pro pedagogy.</p></details></section></main>
+<footer><div class="wrap footer"><div><strong>Městské víceleté gymnázium Klobouky u Brna</strong><p>Studenti studentům • Digitální studovna</p><p>Vytvořeno v návaznosti na projekt O2 Bezpečně v síti, finančně podpořený Nadací O2.</p><a href="https://www.gymklob.cz/o-skole/kontakty">Kontakty školy / nahlášení chyby</a> · <a href="https://bezpecnevsiti.cz/">Bezpečně v síti</a><p class="small">Obsah aktualizován 30. 12. 2026. Aplikace nepoužívá chatbot ani analytiku.</p></div><div><img id="project-logo" alt="O2 Bezpečně v síti" width="168" height="50" hidden><span id="logo-fallback" class="small">O2 Bezpečně v síti · Nadace O2</span></div></div></footer><div id="toast" role="status" aria-live="polite"></div><section id="print-area" aria-hidden="true"></section><noscript>Pro interaktivní funkce je nutné povolit JavaScript. Metodiku a zdroje můžete číst i bez něj.</noscript><script>
+const DATA = {
+  "phases": [
+    [
+      "Než začnu",
+      "Ujasni si cíl a pravidla.",
+      "Zjistil/a jsem, co učitel při tomto úkolu dovoluje.",
+      "Vím, co se mám naučit a co mám zvládnout sám/sama.",
+      "Nejdřív jsem si zapsal/a vlastní odhad nebo zkusil/a řešení, i když nebylo dokonalé.",
+      "Ověřil/a jsem, že smím daný nástroj používat (věk, školní pravidla)."
+    ],
+    [
+      "Pracuji s AI",
+      "AI má pomáhat, ne přebírat práci.",
+      "Požádal/a jsem o nápovědu, vysvětlení nebo zpětnou vazbu v rozsahu povoleném učitelem.",
+      "Do AI jsem nevložil/a jména, fotky, hlasy, hesla ani zdravotní, rodinné či jiné důvěrné údaje.",
+      "Rozhodl/a jsem sám/sama, co z odpovědi využiji.",
+      "Zaznamenal/a jsem, jak mi AI pomohla, pokud je to pro úkol relevantní."
+    ],
+    [
+      "Ověřuji",
+      "Přesvědčivá odpověď ještě není důkaz.",
+      "Dohledal/a jsem důležitá fakta v nezávislých důvěryhodných zdrojích.",
+      "Ověřil/a jsem existenci citovaných zdrojů a jejich skutečný obsah.",
+      "Překontroloval/a jsem výpočty, kód nebo závěry vlastním postupem.",
+      "Zvážil/a jsem, zda odpověď není zastaralá, jednostranná nebo vytržená z kontextu."
+    ],
+    [
+      "Rozumím výsledku",
+      "Vlastní porozumění je hlavní výsledek.",
+      "Vysvětlím výsledek vlastními slovy bez AI.",
+      "Dokážu obhájit, proč jsem zvolil/a právě tento postup.",
+      "Zkusil/a jsem podobný úkol samostatně; chyba a další pokus jsou součástí učení.",
+      "Rozpoznám, co jsem vytvořil/a já a co navrhla AI."
+    ],
+    [
+      "Odevzdávám",
+      "Buď transparentní a respektuj autorství.",
+      "Dodržel/a jsem pravidla konkrétního úkolu.",
+      "Uvedl/a jsem skutečně použité zdroje a zkontroloval/a podmínky použití cizích materiálů.",
+      "Popsal/a jsem využití AI v rozsahu požadovaném učitelem.",
+      "Finální výstup jsem zkontroloval/a a stojím za jeho obsahem."
+    ]
+  ],
+  "contexts": {
+    "general": [
+      "Jiný školní úkol",
+      "Ujasni si, co má být tvůj vlastní výkon."
+    ],
+    "paper": [
+      "Referát / seminární práce",
+      "Dohledávej původní zdroje; AI není náhradou za četbu ani citaci článku."
+    ],
+    "test": [
+      "Příprava na test",
+      "Nech se zkoušet bez okamžitého prozrazení odpovědí. Při samotném testu platí pravidla učitele."
+    ],
+    "code": [
+      "Programování",
+      "Nejdřív vysvětli chybu, potom ji zkus opravit a program otestuj."
+    ],
+    "math": [
+      "Matematika",
+      "Porovnej jednotlivé kroky a výsledek ověř nezávislým výpočtem."
+    ],
+    "language": [
+      "Cizí jazyk",
+      "Nech si vysvětlit chyby, ale zachovej vlastní jazykový výkon."
+    ]
+  },
+  "prompts": [
+    [
+      "Porozumění",
+      "Jednoduché vysvětlení",
+      "Nejdřív se mě zeptej, jak rozumím [tématu]. Pak mi ukaž jednoduchý příklad a polož kontrolní otázku.",
+      "Propojuje vysvětlení s kontrolou porozumění.",
+      "Střední"
+    ],
+    [
+      "Porozumění",
+      "Přirovnání",
+      "Nejdřív navrhnu vlastní přirovnání pro [pojem]. Zeptej se na něj, doplň jiné a vysvětli hranice obou.",
+      "Ukazuje hranice analogií.",
+      "Střední"
+    ],
+    [
+      "Porozumění",
+      "Mapa pojmů",
+      "Pomoz mi uspořádat tyto pojmy [pojmy] podle vztahů. Nejdříve se zeptej, jaké vztahy vidím já.",
+      "Rozvíjí vlastní strukturování učiva.",
+      "Vysoká"
+    ],
+    [
+      "Porozumění",
+      "Sokratovský rozhovor",
+      "Ptej se mě postupně na [téma]. Neposkytuj hotový závěr, dokud nezkusím odpovědět.",
+      "Podporuje vlastní argumentaci.",
+      "Vysoká"
+    ],
+    [
+      "Testy",
+      "Zkoušení",
+      "Polož mi jednu otázku z [téma]. Počkej na odpověď, potom vysvětli chyby a pokračuj další otázkou.",
+      "Procvičuje vybavování znalostí.",
+      "Vysoká"
+    ],
+    [
+      "Testy",
+      "Opakování chyb",
+      "Z těchto anonymních poznámek [text] vytvoř otázky zaměřené na moje chyby. Odpovědi dej až na požádání.",
+      "Zaměřuje opakování na slabá místa.",
+      "Vysoká"
+    ],
+    [
+      "Testy",
+      "Plán učení",
+      "Nejdřív se mě zeptej na můj návrh plánu opakování [téma]. Pomoz mi ho upravit a zařadit samostatné vybavování.",
+      "Podporuje plánování.",
+      "Střední"
+    ],
+    [
+      "Testy",
+      "Přenos znalostí",
+      "Vymysli nový příklad k [princip]. Řešení mi neukazuj, dokud neodešlu vlastní postup.",
+      "Ověřuje přenos do nové situace.",
+      "Vysoká"
+    ],
+    [
+      "Psaní",
+      "Osnova",
+      "Zeptej se mě na hlavní myšlenku mé práce a navrhni otázky, které by měla osnova pokrýt. Text za mě nepiš.",
+      "Pomáhá plánovat argumentaci.",
+      "Vysoká"
+    ],
+    [
+      "Psaní",
+      "Zpětná vazba",
+      "Posuď tento můj anonymizovaný odstavec [text]. Označ nejasná místa a polož otázky; nepřepisuj jej za mě.",
+      "Zachovává vlastní autorství.",
+      "Vysoká"
+    ],
+    [
+      "Psaní",
+      "Argumenty",
+      "Nejdřív uvedu vlastní argumenty k [tvrzení]. Zeptej se na ně a navrhni protiargumenty a co ověřit.",
+      "Rozvíjí kritické myšlení.",
+      "Vysoká"
+    ],
+    [
+      "Psaní",
+      "Hledání zdrojů",
+      "Nejdřív se mě zeptej na moje klíčová slova k [téma]. Navrhni další a typy důvěryhodných zdrojů; nevymýšlej citace.",
+      "Pomáhá s rešeršní strategií.",
+      "Střední"
+    ],
+    [
+      "Matematika a kód",
+      "Nápověda v matematice",
+      "Tady je můj postup [postup]. Najdi první místo, které mám zkontrolovat. Výsledek neprozrazuj.",
+      "Podporuje samostatné řešení.",
+      "Vysoká"
+    ],
+    [
+      "Matematika a kód",
+      "Kontrola jednotek",
+      "Pomoz mi zkontrolovat rozměry a jednotky v mém výpočtu [výpočet]. Nejdříve se zeptej, jaké jednotky očekávám.",
+      "Učí kontrolní návyky.",
+      "Vysoká"
+    ],
+    [
+      "Matematika a kód",
+      "Ladění kódu",
+      "Zeptej se mě na můj odhad příčiny chyby [anonymní ukázka]. Dej mi jednu nápovědu, ne hotový program.",
+      "Učí ladění místo kopírování.",
+      "Vysoká"
+    ],
+    [
+      "Matematika a kód",
+      "Testování programu",
+      "Navrhni vstupy včetně hraničních případů pro můj program [popis]. Očekávané výstupy vypočítám sám/sama.",
+      "Podporuje testování.",
+      "Střední"
+    ],
+    [
+      "Jazyky",
+      "Gramatika",
+      "Označ gramatické chyby v mém textu [text] a vysvětli pravidla. Nejdřív mi dej možnost je opravit.",
+      "Učí z vlastních chyb.",
+      "Vysoká"
+    ],
+    [
+      "Jazyky",
+      "Konverzace",
+      "Veď se mnou krátký rozhovor v [jazyk] na úrovni [úroveň]. Po každé odpovědi mi dej jednu konkrétní radu.",
+      "Procvičuje aktivní jazyk.",
+      "Vysoká"
+    ],
+    [
+      "Jazyky",
+      "Slovní zásoba",
+      "Nejdřív vytvořím větu se slovem [slovo]. Dej mi zpětnou vazbu a pak doplňovací úlohu bez řešení.",
+      "Učí použití slov v kontextu.",
+      "Vysoká"
+    ],
+    [
+      "Ověřování",
+      "Nejistota",
+      "Nejdřív roztřídím tvrzení [text] sám/sama. Polož mi otázky k mému třídění a navrhni nezávislé ověření.",
+      "AI navrhuje postup, nikoli konečný důkaz.",
+      "Vysoká"
+    ],
+    [
+      "Ověřování",
+      "Pohled z druhé strany",
+      "Nejdřív uvedu vlastní interpretaci [tvrzení]. Zeptej se na ni a nabídni jinou interpretaci a způsoby ověření.",
+      "Pomáhá rozpoznat zkreslení.",
+      "Střední"
+    ],
+    [
+      "Ověřování",
+      "Kontrola porozumění",
+      "Polož mi tři otázky, které ukážou, zda dokážu vysvětlit [téma] vlastními slovy. Hodnoť jen věcnou stránku odpovědi.",
+      "Podporuje sebereflexi.",
+      "Vysoká"
+    ]
+  ],
+  "situations": [
+    {
+      "cat": "Vlastní práce",
+      "title": "Máš napsat vlastní referát. AI nabízí hotový text. Co ti pomůže splnit cíl?",
+      "opts": [
+        "Přečtu návrh a přeformuluji jeho odstavce.",
+        "Sepíšu vlastní myšlenky a vyžádám si nápovědu.",
+        "Použiji návrh jako základ a přidám příklady."
+      ],
+      "ok": [
+        1
+      ],
+      "why": "Při vlastním referátu nejprve vytvoř vlastní obsah. Pomoc s návrhem může být povolena jindy, záleží na zadání.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Učení",
+      "title": "Zítra píšeš test z biologie. Co nejlépe procvičí vybavování znalostí?",
+      "opts": [
+        "Přečtu si přehled odpovědí vytvořený AI.",
+        "Nechám AI vytvořit přehled všech pojmů.",
+        "Nechám se zkoušet a odpovím před nápovědou."
+      ],
+      "ok": [
+        2
+      ],
+      "why": "Samostatné vybavování je právě to, co budeš při testu potřebovat. Přehledy mohou pomoci jako doplněk.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Soukromí",
+      "title": "Chceš analyzovat dotazník, který obsahuje jména spolužáků. Jak vytvoříš bezpečný příklad?",
+      "opts": [
+        "Použiji smyšlené údaje bez vazby na lidi.",
+        "Ponechám křestní jména, odstraním příjmení.",
+        "Jména nahradím iniciálami, zbytek ponechám."
+      ],
+      "ok": [
+        0
+      ],
+      "why": "I kombinace detailů může člověka prozradit. Fiktivní příklad je pro nácvik bezpečnější.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Zdroje",
+      "title": "Článek doporučený AI nemůžeš najít. Co uděláš?",
+      "opts": [
+        "Uvedu jej jako doporučení od chatbota.",
+        "Najdu jiný existující zdroj a přečtu jej.",
+        "Vyhledám podobný název a upravím citaci."
+      ],
+      "ok": [
+        1
+      ],
+      "why": "Citace musí odpovídat skutečně použitému zdroji. Podobný název není důkaz existence článku.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Pravidla",
+      "title": "Učitel dovolil AI výhradně ke kontrole pravopisu. Jak ji využiješ?",
+      "opts": [
+        "Nechám si nabídnout lepší formulace vět.",
+        "Nechám si zkrátit dlouhé odstavce textu.",
+        "Nechám označit pravopisné chyby v textu."
+      ],
+      "ok": [
+        2
+      ],
+      "why": "Přeformulování a zkracování už zasahuje do obsahu či stylu nad rámec povolené kontroly.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Vlastní práce",
+      "title": "Kód vytvořený s AI funguje na jednom příkladu, ale nerozumíš mu. Co dál?",
+      "opts": [
+        "Projdu jeho logiku a vyzkouším jiné vstupy.",
+        "Nechám AI přidat komentáře a kód odevzdám.",
+        "Pustím původní příklad ještě několikrát."
+      ],
+      "ok": [
+        0
+      ],
+      "why": "Komentáře mohou pomoci, ale vlastní vysvětlení a různé testy lépe odhalí mezery.",
+      "young": false,
+      "new": false
+    },
+    {
+      "cat": "Autorská práva",
+      "title": "AI doporučila fotku z internetu do veřejné prezentace. Co potřebuješ zjistit?",
+      "opts": [
+        "Zda je obrázek dostupný bez přihlášení.",
+        "Zda autor a licence dovolují toto použití.",
+        "Zda se stejná fotka objevuje i jinde."
+      ],
+      "ok": [
+        1
+      ],
+      "why": "Veřejná dostupnost není totéž co oprávnění k použití. Prověř licenci a podmínky.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Vlastní práce",
+      "title": "Úkol má ověřit, zda umíš samostatně napsat anglický text. Jak postupovat?",
+      "opts": [
+        "Napíšu český text a nechám jej přeložit.",
+        "Přepracuji anglický vzor vytvořený AI.",
+        "Napíšu anglický text podle svých znalostí."
+      ],
+      "ok": [
+        2
+      ],
+      "why": "Účelem je vlastní jazykový výkon. Pokud je povolena zpětná vazba, můžeš ji využít v daném rozsahu.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Soukromí",
+      "title": "Chceš si vyzkoušet tvorbu falešného videa se spolužákem. Jak bezpečně trénovat?",
+      "opts": [
+        "Vytvořím video s vymyšlenou postavou.",
+        "Použiji jeho fotku, video nesdílím dál.",
+        "Použiji jeho fotku a nezmíním jeho jméno."
+      ],
+      "ok": [
+        0
+      ],
+      "why": "I bez zveřejnění může nahrání fotografie porušovat soukromí. Pro trénink použij fiktivní postavu.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Transparentnost",
+      "title": "Učitel žádá popis využití AI. Co mu nejlépe pomůže porozumět tvému postupu?",
+      "opts": [
+        "Uvedu název a verzi použitého nástroje.",
+        "Popíšu nástroj, účel a rozsah jeho pomoci.",
+        "Uvedu přibližný počet dotazů na nástroj."
+      ],
+      "ok": [
+        1
+      ],
+      "why": "Název ani počet dotazů neříkají, jaký podíl měla AI na výsledku.",
+      "young": false,
+      "new": false
+    },
+    {
+      "cat": "Věk",
+      "title": "Podmínky služby neumožňují použití v tvém věku. Co zvolíš?",
+      "opts": [
+        "Vyzkouším účet staršího člena rodiny.",
+        "Počkám, až služba přestane věk ověřovat.",
+        "Použiji povolený nástroj nebo jiný postup."
+      ],
+      "ok": [
+        2
+      ],
+      "why": "Věková pravidla platí i při použití cizího účtu. Škola nebo rodič mohou pomoci vybrat vhodnou alternativu.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Ověřování",
+      "title": "AI vrátí přesný výsledek na desetiny, ale bez postupu. Jak jej prověříš?",
+      "opts": [
+        "Přepočítám výsledek a ověřím jednotky.",
+        "Nechám AI stejný výsledek potvrdit.",
+        "Porovnám výsledek se svým odhadem."
+      ],
+      "ok": [
+        0
+      ],
+      "why": "Odhad je dobrá první kontrola, ale nezávislý výpočet a jednotky odhalí i menší chybu.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Pravidla",
+      "title": "Nevíš, zda je AI při domácím úkolu povolena. Co zvolíš?",
+      "opts": [
+        "Použiji stejná pravidla jako v jiném předmětu.",
+        "Zeptám se učitele nebo zatím pracuji bez AI.",
+        "Použiji AI stejně jako běžný vyhledávač."
+      ],
+      "ok": [
+        1
+      ],
+      "why": "Pravidla se mohou lišit mezi úkoly i předměty. Nejasnost je důvod se domluvit.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Soukromí",
+      "title": "Skupina chce do AI vložit neveřejný text od spolužačky. Co bude nejlepší?",
+      "opts": [
+        "Smažeme podpis a text vložíme celý.",
+        "Vložíme jen úvod, protože je krátký.",
+        "Použijeme vlastní bezpečný modelový text."
+      ],
+      "ok": [
+        2
+      ],
+      "why": "Cizí práce může být chráněná a obsahovat důvěrné informace i bez podpisu.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Pomoc a zdraví",
+      "title": "AI tvrdí, že doplněk stravy zlepší soustředění. Co je rozumný další krok?",
+      "opts": [
+        "Proberu tvrzení s důvěryhodným odborníkem.",
+        "Porovnám rady od několika chatbotů.",
+        "Vyzkouším nízkou dávku podle doporučení AI."
+      ],
+      "ok": [
+        0
+      ],
+      "why": "U zdravotních rozhodnutí je lepší důvěryhodný dospělý a kvalifikovaný odborník než chatbot.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Ověřování",
+      "title": "AI tvrdí, že všichni odborníci mají stejný názor. Jak zjistíš, zda je to pravda?",
+      "opts": [
+        "Najdu nejčastěji sdílený příspěvek k tématu.",
+        "Porovnám kvalitní zdroje a jejich míru shody.",
+        "Přečtu si nejnovější dostupný komentář."
+      ],
+      "ok": [
+        1
+      ],
+      "why": "Odbornou shodu nelze odvodit z popularity ani jediného názoru.",
+      "young": false,
+      "new": false
+    },
+    {
+      "cat": "Pravidla",
+      "title": "Při referátu máš dovoleno konzultovat osnovu. Jakou pomoc zvolíš?",
+      "opts": [
+        "Vytvořím osnovu a požádám AI o připomínky.",
+        "Požádám o návrhy témat a osnovu sestavím.",
+        "Nechám AI navrhnout osnovu a pak ji přestavím."
+      ],
+      "ok": [
+        0,
+        1,
+        2
+      ],
+      "why": "Všechny tři postupy mohou dávat smysl, pokud odpovídají zadání. Záleží, zda učitel povolil i brainstorming, nebo jen komentáře k vlastní osnově. Ověř rozsah. Návrh celé osnovy je větší pomoc než komentář; ověř, zda je povolený.",
+      "young": true,
+      "new": true,
+      "reasons": [
+        "Rozsah pomoci, který učitel dovoluje při sestavování osnovy.",
+        "Rozsah tématu, který má výsledná osnova referátu pokrýt.",
+        "Rozsah podkladů, které mám pro jednotlivé části referátu."
+      ],
+      "reasonOk": 0
+    },
+    {
+      "cat": "Vlastní práce",
+      "title": "Překládáš krátkou zprávu pro školní výměnu. Cíl práce zatím není jasný.",
+      "opts": [
+        "Přeložím ji a nechám si označit chyby.",
+        "Použiji povolený překladač a výsledek ověřím.",
+        "Porovnám dva strojové překlady a vyberu formulaci."
+      ],
+      "ok": [
+        0,
+        1,
+        2
+      ],
+      "why": "Jestli trénuješ jazyk, je důležitý vlastní překlad. Jestli je cílem pouze předat zprávu, může být povolen automatický překlad. Domluv se s učitelem. Porovnání překladů se hodí zejména při předávání zprávy nebo při výslovně povoleném rozboru překladů.",
+      "young": true,
+      "new": true,
+      "reasons": [
+        "Zda je cílem procvičit překlad, nebo předat obsah zprávy.",
+        "Zda je cílem zprávy informovat, nebo oslovit příjemce.",
+        "Zda má být jazyk zprávy formální, nebo spíše neformální."
+      ],
+      "reasonOk": 0
+    },
+    {
+      "cat": "Pravidla",
+      "title": "Dostaneš programátorský úkol a nevíš, zda máš procvičit algoritmus, nebo vytvořit aplikaci.",
+      "opts": [
+        "Vyžádám si nápovědu a algoritmus sestavím.",
+        "Použiji povolenou část kódu a vysvětlím ji.",
+        "Nechám si vytvořit vzor pro jinou podobnou úlohu."
+      ],
+      "ok": [
+        0,
+        1,
+        2
+      ],
+      "why": "Nápověda se hodí k procvičování algoritmu. Použití kódu může být přijatelné při tvorbě aplikace, pokud to zadání dovoluje a rozumíš mu. Vzor jiné úlohy využij, pokud je povolený, a svůj algoritmus pak sestav samostatně.",
+      "young": false,
+      "new": true,
+      "reasons": [
+        "Zda mám procvičit vlastní algoritmus, nebo vytvořit aplikaci.",
+        "Zda má program splnit všechny testy, nebo i zvládnout výjimky.",
+        "Zda mám použít známý jazyk, nebo si osvojit novou knihovnu."
+      ],
+      "reasonOk": 0
+    },
+    {
+      "cat": "Autorská práva",
+      "title": "Tvoříš plakát. AI může pomoci s obrázkem, ale zadání se nezmiňuje o způsobu tvorby.",
+      "opts": [
+        "Nakreslím vlastní návrh a požádám o podněty.",
+        "Vytvořím povolenou AI ilustraci a označím ji.",
+        "Použiji licencovaný obrázek a uvedu jeho původ."
+      ],
+      "ok": [
+        0,
+        1,
+        2
+      ],
+      "why": "Při hodnocení kresby může být první cesta vhodnější; při hodnocení sdělení může být dovolená AI ilustrace. Ověř pravidla, licenci a označení. Licencovaný obrázek se hodí, pokud cílem není vlastní kresba.",
+      "young": true,
+      "new": true,
+      "reasons": [
+        "Zda se hodnotí vlastní tvorba či sdělení a co dovolují licence.",
+        "Zda se hodnotí čitelnost plakátu či srozumitelnost jeho sdělení.",
+        "Zda se hodnotí věcná přesnost ilustrace či její grafické provedení."
+      ],
+      "reasonOk": 0
+    },
+    {
+      "cat": "Vlastní práce",
+      "title": "Učitel chce zlepšit tvůj styl psaní. Není jasné, zda je přepis povolen.",
+      "opts": [
+        "Nechám si ukázat nejasná místa a text upravím.",
+        "Porovnám povolený vzor přepisu se svým textem.",
+        "Nechám si nabídnout různé formulace jedné věty."
+      ],
+      "ok": [
+        0,
+        1,
+        2
+      ],
+      "why": "Vlastní úprava trénuje psaní. Vzor přepisu může sloužit jako učební příklad, ale nemusí být povolen jako odevzdávaný text. Varianty jedné věty jsou užitečné pro porovnání, pokud učitel takovou pomoc dovolí.",
+      "young": false,
+      "new": true,
+      "reasons": [
+        "Zda učitel hodnotí vlastní styl a jaký rozsah přepisu dovoluje.",
+        "Zda úprava zachová můj význam a odpovídá zamýšlenému tónu.",
+        "Zda úprava zlepší návaznost vět a odpovídá cílovému čtenáři."
+      ],
+      "reasonOk": 0
+    },
+    {
+      "cat": "Ověřování",
+      "title": "Máš dohledat aktuální údaj pro zeměpis. Co je vhodný způsob hledání?",
+      "opts": [
+        "Začnu v oficiální databázi a ověřím datum.",
+        "Nechám AI najít odkaz a otevřu původní zdroj.",
+        "Začnu v aktuálním atlasu a porovnám vydání s databází."
+      ],
+      "ok": [
+        0,
+        1,
+        2
+      ],
+      "why": "Všechny tři cesty mohou vést k důkazu. AI s vyhledáváním může ušetřit čas, ale ověř původ, datum a význam čísla. Atlas může mít jiné datum či definici údaje než databáze; ověř je.",
+      "young": true,
+      "new": true,
+      "reasons": [
+        "Zda je zdroj aktuální, původní a odpovídá zadané otázce.",
+        "Zda zdroj umožňuje srovnat údaje s hodnotami v jiných zemích.",
+        "Zda zdroj uvádí údaje v jednotkách požadovaných v zadání."
+      ],
+      "reasonOk": 0
+    },
+    {
+      "cat": "Učení",
+      "title": "Procvičuješ složité rovnice a zasekl/a ses. Co může pomoci?",
+      "opts": [
+        "Vyžádám si jedinou nápovědu a zkusím dál.",
+        "Prostuduji podobný příklad a vyřeším svůj.",
+        "Nechám si vysvětlit celý postup a potom zkusím jinou rovnici."
+      ],
+      "ok": [
+        0,
+        1,
+        2
+      ],
+      "why": "Nápověda pomáhá, pokud už máš základ. Řešený podobný příklad může být užitečný, když postup neznáš. Potom zkus vlastní úlohu. Úplný vysvětlený postup má smysl při učení nového postupu; pak se otestuj bez pomoci.",
+      "young": true,
+      "new": true,
+      "reasons": [
+        "Co už zvládám a zda potom vyřeším obdobnou úlohu bez pomoci.",
+        "Jak podrobně znám pravidla a kolik kroků má řešení obsahovat.",
+        "Kolik podobných úloh mám a jak obtížné jsou další příklady."
+      ],
+      "reasonOk": 0
+    },
+    {
+      "cat": "Transparentnost",
+      "title": "Při týmové práci je AI povolena, ale skupina se neshodla, jak pomoc uvést.",
+      "opts": [
+        "Dohodneme společný popis použití pro výstup.",
+        "Každý zaznamená svůj podíl, pokud to učitel chce.",
+        "Přidáme stručný společný záznam a popíšeme různé role."
+      ],
+      "ok": [
+        0,
+        1,
+        2
+      ],
+      "why": "Různé formy mohou být vhodné podle zadání. Dohodněte se, jak zachytit rozdílné příspěvky a skutečné využití AI. Společný záznam s rolemi může být vhodný, pokud splňuje zadání.",
+      "young": false,
+      "new": true,
+      "reasons": [
+        "Co vyžaduje učitel a jak zachytíme skutečný podíl každého člena.",
+        "Co si členové dohodli a jak společný popis zapadne do prezentace.",
+        "Co má zaznít v obhajobě a jak skupina rozdělí čas na vystoupení."
+      ],
+      "reasonOk": 0
+    }
+  ],
+  "verify": [
+    {
+      "cat": "Zdroje",
+      "title": "Najdi slabé místo v odpovědi",
+      "question": "Označ větu, jejíž tvrzení a citaci musíš ověřit.",
+      "opts": [
+        "Zlepšení paměti o 40 % dokládá L. Modelový, Učení na obláčku, Časopis zkušebních výsledků, 2025.",
+        "Při učení se vyplatí pracovat s ověřenými zdroji.",
+        "Způsob měření ovlivňuje interpretaci výsledků."
+      ],
+      "ok": [
+        0
+      ],
+      "why": "Citace v této cvičné ukázce je záměrně vymyšlená. Ověř existenci a obsah skutečného zdroje, nikoli jen vzhled citace.",
+      "young": true,
+      "new": true,
+      "lines": [
+        "Zlepšení paměti o 40 % dokládá L. Modelový, Učení na obláčku, Časopis zkušebních výsledků, 2025.",
+        "Při učení se vyplatí pracovat s ověřenými zdroji.",
+        "Způsob měření ovlivňuje interpretaci výsledků."
+      ]
+    },
+    {
+      "cat": "Výpočty",
+      "title": "Označ chybný krok",
+      "question": "Označ první chybný krok při výpočtu 15 % z 240 a zbývající části.",
+      "opts": [
+        "15 % = 0,15.",
+        "Pro výpočet 15 % z 240 použijeme 240 × 0,15.",
+        "240 × 0,15 = 48.",
+        "Zbytek po odečtení vypočtené části: 240 − 48 = 192."
+      ],
+      "ok": [
+        2
+      ],
+      "why": "Převod i volba násobení jsou správně, ale součin je 36. Odčítání v posledním kroku je správné pro chybný mezivýsledek; správný zbytek je 204.",
+      "young": true,
+      "new": true,
+      "lines": [
+        "15 % = 0,15.",
+        "Pro výpočet 15 % z 240 použijeme 240 × 0,15.",
+        "240 × 0,15 = 48.",
+        "Zbytek po odečtení vypočtené části: 240 − 48 = 192."
+      ]
+    },
+    {
+      "cat": "Aktuálnost",
+      "title": "Zkontroluj časový údaj",
+      "excerpt": "„Ředitel školy je pan X. Údaj je aktuální.“ Odpověď nemá datum ani odkaz.",
+      "question": "Co bys měl/a ověřit?",
+      "opts": [
+        "Jméno na aktuální oficiální stránce školy.",
+        "Stejné jméno v libovolném starém článku.",
+        "Zda chatbot odpověď znovu potvrdí."
+      ],
+      "ok": [
+        0
+      ],
+      "why": "Funkce se mění. Ověř instituci a datum, ke kterému údaj platí.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Zkreslení",
+      "title": "Najdi slabinu zobecnění",
+      "question": "Označ nepodložené zobecnění.",
+      "opts": [
+        "V jedné třídě se tři hráči her hůře připravovali.",
+        "Všichni hráči počítačových her se proto učí hůře.",
+        "Pozorování se týká pouze této třídy."
+      ],
+      "ok": [
+        1
+      ],
+      "why": "Malý vzorek nestačí k tvrzení o všech lidech. Záleží na typu her, věku a podmínkách.",
+      "young": true,
+      "new": true,
+      "lines": [
+        "V jedné třídě se tři hráči her hůře připravovali.",
+        "Všichni hráči počítačových her se proto učí hůře.",
+        "Pozorování se týká pouze této třídy."
+      ]
+    },
+    {
+      "cat": "Příčina a souvislost",
+      "title": "Najdi nepodložený závěr",
+      "question": "Označ závěr, který nevyplývá z údajů.",
+      "opts": [
+        "V průzkumu žáci s lepšími známkami více četli.",
+        "Průzkum ukázal souvislost mezi čtením a známkami.",
+        "Samotné čtení tedy způsobilo jejich lepší známky."
+      ],
+      "ok": [
+        2
+      ],
+      "why": "Souvislost sama o sobě nedokazuje příčinu. Mohou působit jiné faktory; záleží na metodě výzkumu.",
+      "young": false,
+      "new": true,
+      "lines": [
+        "V průzkumu žáci s lepšími známkami více četli.",
+        "Průzkum ukázal souvislost mezi čtením a známkami.",
+        "Samotné čtení tedy způsobilo jejich lepší známky."
+      ]
+    },
+    {
+      "cat": "Obrázky",
+      "title": "Zkontroluj původ obrázku",
+      "excerpt": "„Fotografie události je pravá, protože má ostré detaily a mnoho sdílení.“",
+      "question": "Co je lepší důkaz než vzhled snímku?",
+      "opts": [
+        "Původní zdroj, datum a nezávislé potvrzení.",
+        "Podobný snímek vytvořený jiným generátorem.",
+        "Výsledek jediného automatického detektoru."
+      ],
+      "ok": [
+        0
+      ],
+      "why": "Hledej původ, kontext a další důvěryhodné zdroje. Detektor ani ostré detaily nestačí.",
+      "young": true,
+      "new": false
+    },
+    {
+      "cat": "Fakta",
+      "title": "Najdi faktickou chybu",
+      "question": "Označ fakticky chybnou větu.",
+      "opts": [
+        "Všechny tepny vedou okysličenou krev.",
+        "Člověk má čtyři srdeční oddíly.",
+        "Srdce pumpuje krev."
+      ],
+      "ok": [
+        0
+      ],
+      "why": "Plicní tepny vedou odkysličenou krev do plic. Tepny jsou cévy odvádějící krev ze srdce, nikoli nutně okysličenou.",
+      "young": true,
+      "new": true,
+      "lines": [
+        "Všechny tepny vedou okysličenou krev.",
+        "Člověk má čtyři srdeční oddíly.",
+        "Srdce pumpuje krev."
+      ]
+    },
+    {
+      "cat": "Výpočty",
+      "title": "Najdi chybu v průměru",
+      "question": "Označ první chybný krok ve výpočtu průměru.",
+      "opts": [
+        "Součet hodnot 4, 6 a 8 je 21.",
+        "Počet hodnot je 3.",
+        "Z vypočteného součtu vychází 21 ÷ 3 = 7."
+      ],
+      "ok": [
+        0
+      ],
+      "why": "První chyba je už v součtu: 4 + 6 + 8 = 18. Počet hodnot je správný a poslední dělení odpovídá chybnému mezivýsledku. Správný průměr je 6.",
+      "young": true,
+      "new": true,
+      "lines": [
+        "Součet hodnot 4, 6 a 8 je 21.",
+        "Počet hodnot je 3.",
+        "Z vypočteného součtu vychází 21 ÷ 3 = 7."
+      ]
+    }
+  ],
+  "young": [
+    [
+      "y0",
+      "Zjistil/a jsem, co učitel dovoluje, a nejdřív jsem to zkusil/a sám/sama.",
+      false
+    ],
+    [
+      "y1",
+      "Použil/a jsem jen povolený nástroj a požádal/a o nápovědu místo hotového úkolu.",
+      true
+    ],
+    [
+      "y2",
+      "Do AI jsem nedal/a soukromé údaje, fotky, hlasy ani hesla.",
+      true
+    ],
+    [
+      "y3",
+      "Zkontroloval/a jsem důležité informace a umím výsledek vysvětlit vlastními slovy.",
+      false
+    ],
+    [
+      "y4",
+      "Dodržel/a jsem zadání, uvedl/a zdroje a řekl/a, jak jsem AI použil/a, pokud jsem ji využil/a.",
+      false
+    ]
+  ],
+  "aiOnly": [
+    "0-3",
+    "1-0",
+    "1-1",
+    "1-2",
+    "1-3",
+    "3-3",
+    "4-2"
+  ]
+};
+'use strict';
+const $=id=>document.getElementById(id);
+const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el};
+const button=(text,action,cls)=>{const b=node('button',text,cls);b.type='button';b.addEventListener('click',action);return b};
+const option=(value,text)=>{const o=node('option',text);o.value=value;return o};
+const KEY='gymklob.ai-kompas.check.v3', statuses={'':'Nezkontrolováno',yes:'Mám',later:'Ještě ověřím',na:'Netýká se'}, allowedStatuses=['yes','later','na'];
+const rules={unknown:'Nejdřív se zeptej učitele. Do té doby pracuj samostatně bez AI.',allowed:'I při povoleném využití AI platí konkrétní zadání, ochrana soukromí a odpovědnost za výstup.',limited:'Zjisti přesný povolený rozsah. Pokud si nejsi jistý/á, zeptej se.',forbidden:'Při tomto úkolu AI nepoužívej. Body označené „Pouze při použití AI – přeskočeno“ se nezapočítávají. Vlastní pokus, kontrola faktů, porozumění, zdroje a pravidla platí dál.'};
+let state={},toastTimer;
+function toast(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4000)}
+for(const [id,c] of Object.entries(DATA.contexts))$('context').append(option(id,c[0]));
+// Jediný formát v3: stav je oddělený podle věkové úrovně, nikoli typu úkolu.
+function entry(){const mode=$('mode').value;return state[mode]??=( {items:{},mark:false} )}
+function clearStore(){try{localStorage.removeItem(KEY);localStorage.removeItem('gymklob.ai-kompas.check.v2')}catch(e){toast('Úložiště prohlížeče není dostupné.')}}
+function store(){if(!$('save').checked)return;try{localStorage.setItem(KEY,JSON.stringify({consent:true,state,mode:$('mode').value,context:$('context').value,rule:$('rule').value,length:$('check-length').value}))}catch(e){$('save').checked=false;clearStore();toast('Uložení v tomto prohlížeči není dostupné.')}}
+try{const raw=localStorage.getItem(KEY);if(raw){const saved=JSON.parse(raw);if(saved.consent===true){if(['young','older'].includes(saved.mode))$('mode').value=saved.mode;if(Object.hasOwn(DATA.contexts,saved.context))$('context').value=saved.context;if(Object.hasOwn(rules,saved.rule))$('rule').value=saved.rule;if(['quick','full'].includes(saved.length))$('check-length').value=saved.length;for(const m of ['young','older']){const e=saved.state?.[m];if(e&&typeof e==='object'){const items={};for(const [id,v] of Object.entries(e.items||{}))if((m==='young'?DATA.young.some(item=>item[0]===id):DATA.phases.some((phase,i)=>phase.slice(2).some((_,j)=>id===`${i}-${j}`)))&&allowedStatuses.includes(v))items[id]=v;state[m]={items,mark:e.mark===true}}}$('save').checked=true}}}catch(e){}
+function current(){if($('mode').value==='young')return [{name:'Pět kroků',desc:'Jedna věc po druhé.',items:DATA.young.map(([id,text,ai])=>({id,text,ai}))}];const all=DATA.phases.map((p,i)=>({name:p[0],desc:p[1],items:p.slice(2).map((text,j)=>({id:`${i}-${j}`,text,ai:DATA.aiOnly.includes(`${i}-${j}`)}))}));if($('check-length').value==='full')return all;const ids=['0-0','0-2','1-1','2-0','3-0','4-2'];return [{name:'Šest klíčových kroků',desc:'Před začátkem vždy ověř pravidla učitele; při použití AI uveď její rozsah, pokud je to požadováno.',items:all.flatMap(p=>p.items).filter(it=>ids.includes(it.id))}]}
+function skipped(it){return it.ai&&$('rule').value==='forbidden'}
+function status(it){return skipped(it)?'Pouze při použití AI – přeskočeno':statuses[entry().items[it.id]]||statuses['']}
+function tips(){$('age-tip').textContent=$('mode').value==='young'?'Používej jen služby vhodné pro tvůj věk, povolené školou nebo rodičem a v souladu se zadáním. AI kompas funguje i bez chatbota.':'Ověř věkovou hranici, pravidla konkrétní služby a školy. Při studiu je důležitý vlastní postup.';$('context-tip').textContent=DATA.contexts[$('context').value][1];$('rule-tip').textContent=rules[$('rule').value]}
+function progress(){const items=current().flatMap(p=>p.items).filter(it=>!skipped(it)), tally={yes:0,later:0,na:0,empty:0};items.forEach(it=>{const s=entry().items[it.id];tally[allowedStatuses.includes(s)?s:'empty']++});const n=items.length-tally.empty;$('progress').max=Math.max(1,items.length);$('progress').value=n;$('progress-text').textContent=`${n} z ${items.length} položek posouzeno`;$('nav-progress').textContent=`Checklist: ${n}/${items.length}`;$('check-summary').textContent=`Mám: ${tally.yes} · Ještě ověřím: ${tally.later} · Netýká se: ${tally.na} · Zatím bez volby: ${tally.empty}. `+(tally.later||tally.empty?'Před odevzdáním se vrať k bodům „Ještě ověřím“ a k bodům bez volby.':'Všechny dostupné body jsi prošel/prošla. Vyber si, co bude tvůj další krok.')}
+function renderCheck(){const host=$('checklist');host.replaceChildren();current().forEach((p,i)=>{const sec=node('section',undefined,'phase'),title=node('div',undefined,'phase-title');title.append(node('span',String(i+1),'num'),node('h3',p.name));sec.append(title,node('p',p.desc));p.items.forEach((it,j)=>{const row=node('div',undefined,'check-row'),field=node('fieldset'),legend=node('legend',($('mode').value==='young'?(j+1)+'. ':'')+it.text);field.append(legend);field.setAttribute('aria-describedby','status-help');if(skipped(it)){field.append(node('p','Pouze při použití AI – přeskočeno.','skipped'))}else{const choices=node('div',undefined,'choices');for(const v of allowedStatuses){const lab=node('label',undefined,'choice'),inp=node('input');inp.type='radio';inp.name='item-'+it.id;inp.value=v;inp.checked=entry().items[it.id]===v;lab.append(inp,node('span',statuses[v]));choices.append(lab);inp.addEventListener('change',()=>{entry().items[it.id]=v;progress();store()})}field.append(choices)}row.append(field);sec.append(row)});host.append(sec)});$('source-mark').checked=entry().mark;progress();tips()}
+function updateMode(){const young=$('mode').value==='young';$('length-label').hidden=young;$('record-help').textContent=young?'Uveď nástroj, účel a krátce popiš, s čím ti AI pomohla a co jsi udělal/a sám/sama. Pokud jsi AI nepoužil/a, záznam nepotřebuješ.':'Můžeš vytvořit stručný záznam nebo podrobnější přehled pro školní práci.';$('record-advanced').hidden=young;$('record-kind').value=young?'short':'full';syncRecord();renderCheck();renderPrompts();situations.start();verify.start();store()}
+let previousContext=$('context').value;
+$('mode').addEventListener('change',updateMode);$('context').addEventListener('change',()=>{const next=$('context').value;if(next===previousContext)return;if(!window.confirm('Změnit typ úkolu? Vymažou se volby checklistu i připomínka o kontrole zdroje v obou věkových úrovních. Pravidla učitele nastavíš znovu.')){$('context').value=previousContext;return}previousContext=next;state={};$('rule').value='unknown';$('record-result').hidden=true;renderCheck();store()});$('check-length').addEventListener('change',()=>{renderCheck();store()});$('rule').addEventListener('change',()=>{renderCheck();store()});$('source-mark').addEventListener('change',()=>{entry().mark=$('source-mark').checked;store()});$('save').addEventListener('change',()=>{$('save').checked?store():clearStore()});$('reset-check').addEventListener('click',()=>{state={};$('rule').value='unknown';$('save').checked=false;clearStore();renderCheck();toast('Checklist i uložené volby byly vymazány.')});
+function fallback(text){document.querySelector('.copy-fallback')?.remove();const panel=node('div',undefined,'copy-fallback'),label=node('label','Zkopíruj označený text ručně'),t=node('textarea');t.id='manual-copy';label.htmlFor=t.id;t.value=text;t.readOnly=true;panel.append(label,t,button('Zavřít',()=>{panel.remove();previous?.focus()}));const previous=document.activeElement;document.body.append(panel);t.focus();t.select();panel.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.remove();previous?.focus()}})}
+async function copy(text){try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);toast('Zkopírováno.')}catch(e){fallback(text)}}
+function download(text,name){const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+const credit='Městské víceleté gymnázium Klobouky u Brna • Vytvořeno v návaznosti na projekt O2 Bezpečně v síti, finančně podpořený Nadací O2.';
+function checkText(){return 'AI kompas – checklist\n'+DATA.contexts[$('context').value][0]+'\n'+rules[$('rule').value]+'\n\n'+current().map(p=>p.name+'\n'+p.items.map(it=>`[${status(it)}] ${it.text}`).join('\n')).join('\n\n')+(entry().mark?'\n\nMoje připomínka: Zkontroloval/a jsem zdroj.':'')+'\n\n'+credit}
+$('copy-check').addEventListener('click',()=>copy(checkText()));$('download-check').addEventListener('click',()=>download(checkText(),'AI-kompas-checklist.txt'));
+function printFooter(){const f=node('footer');f.append(node('span',credit));const logo=$('project-logo');if(!logo.hidden&&logo.complete&&logo.naturalWidth){const img=logo.cloneNode();img.removeAttribute('id');f.append(img)}return f}
+function printContent(content){const area=$('print-area');area.replaceChildren(...content,printFooter());document.body.classList.add('printing');try{window.print()}catch(e){document.body.classList.remove('printing');toast('Tisk se nepodařilo otevřít. Zkus stažení přehledu.')}}
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+$('print-check').addEventListener('click',()=>{const parts=[node('h1','AI kompas – checklist'),node('p',DATA.contexts[$('context').value][0]+' • '+($('mode').value==='young'?'Prima až kvarta':'Kvinta až oktáva • '+($('check-length').value==='quick'?'rychlý':'rozšířený'))),node('p',rules[$('rule').value])];current().forEach(p=>{const sec=node('section',undefined,'print-phase');sec.append(node('h2',p.name));p.items.forEach(it=>{const row=node('div',undefined,'print-row');row.append(node('span',it.text),node('span',status(it)));sec.append(row)});parts.push(sec)});if(entry().mark)parts.push(node('p','Moje připomínka: Zkontroloval/a jsem zdroj.'));printContent(parts)});
+function shuffled(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quiz(hostId,bank,isVerify){const host=$(hostId);let set=[],idx=0,answers=[],full=false;
+const advice={'Vlastní práce':'Zkus pojmenovat, co máš zvládnout sám/sama, a nejprve vytvoř vlastní řešení.','Učení':'Zkus odpovědět bez nápovědy a až potom požádej o zpětnou vazbu.','Soukromí':'Pro trénink použij fiktivní příklady bez údajů o lidech.','Pravidla':'Zjisti cíl úkolu a konkrétní povolenou pomoc.','Zdroje':'Dohledávej původní publikaci a ověř, zda podporuje tvrzení.','Výpočty':'Přepočítej jednotlivé kroky samostatně.','Příčina a souvislost':'Zeptej se, zda data dokládají příčinu, nebo jen souvislost.','Aktuálnost':'Hledej aktuální původní zdroj s datem.','Zkreslení':'Ptej se, jak velký je vzorek a které pohledy chybějí.','Fakta':'Porovnej tvrzení s učebnicí nebo jiným důvěryhodným zdrojem.','Obrázky':'Hledej původ, datum a nezávislé potvrzení.','Ověřování':'Ověř tvrzení nezávislým postupem nebo zdrojem.','Transparentnost':'Popiš skutečný rozsah pomoci a vlastní podíl.','Autorská práva':'Ověř podmínky použití cizího díla.','Věk':'Respektuj věkové hranice služby a vyber povolený nástroj.','Pomoc a zdraví':'Obrať se na důvěryhodného dospělého nebo odborníka.'};
+function start(all=false){full=all;const young=$('mode').value==='young',pool=bank.filter(q=>!young||q.young);if(isVerify)set=shuffled(pool).slice(0,young?4:pool.length);else if(all)set=shuffled(pool);else{const context=shuffled(pool.filter(q=>q.ok.length>1)).slice(0,young?1:4),normal=shuffled(pool.filter(q=>q.ok.length===1)).slice(0,young?3:4);set=shuffled([...context,...normal])}idx=0;answers=[];render()}
+function focusTitle(){const h=host.querySelector('h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true});host.scrollIntoView({block:'nearest'})}}
+function render(){host.replaceChildren();if(idx>=set.length){host.append(node('h3','Co si odnášíš?'));const missed=[...new Set(answers.filter(x=>!x.ok).map(x=>x.cat))];if(missed.length){host.append(node('p','K těmto tématům se můžeš ještě vrátit:'));const ul=node('ul');missed.forEach(cat=>ul.append(node('li',cat+' — '+(advice[cat]||'Přečti si vysvětlení a vyzkoušej další příklad.'))));host.append(ul)}else host.append(node('p','V této sérii jsi volil/a obhajitelné postupy. Zkus jednu situaci vysvětlit vlastními slovy nebo porovnat dvě různé možnosti.'));host.append(node('p','Vyber si jednu radu, kterou použiješ při příštím učení.'));const actions=node('div',undefined,'actions');actions.append(button('Nová série',()=>{start();focusTitle()},'primary'));if(!isVerify&&$('mode').value==='older'&&!full)actions.append(button(`Projít všechny situace (${bank.length})`,()=>{start(true);focusTitle()}));host.append(actions);return}
+const q=set[idx],opts=q.lines?q.lines.map((text,i)=>({text,i})):shuffled(q.opts.map((text,i)=>({text,i})));host.append(node('div',`${idx+1} / ${set.length} • ${q.cat}`,'meta'),node('h3',q.title));if(q.excerpt){host.append(node('p','Modelová odpověď – cvičný text','small'),node('blockquote',q.excerpt,'model'))}if(q.reasons)host.append(node('p','Vyber postup a potom rozhodni, na čem jeho vhodnost závisí.','small'));if(q.lines)host.append(node('p','Modelová odpověď AI • klikni přímo na větu nebo krok, který vyžaduje opravu či ověření.','small'));const field=node('fieldset');field.append(node('legend',q.question||'Co bys udělal/a?'));const reasonField=node('fieldset');reasonField.hidden=true;reasonField.append(node('legend','Na čem záleží především?'));const ready=()=>{confirm.disabled=!(field.querySelector('input:checked')&&(!q.reasons||reasonField.querySelector('input:checked')))};if(q.reasons)for(const r of shuffled(q.reasons.map((text,i)=>({text,i})))){const lab=node('label',undefined,'option'),inp=node('input');inp.type='radio';inp.name=hostId+'-reason';inp.value=r.i;inp.addEventListener('change',ready);lab.append(inp,node('span',r.text));reasonField.append(lab)}const feedback=node('div',undefined,'feedback');feedback.hidden=true;feedback.setAttribute('role','status');const next=button(idx===set.length-1?'Dokončit':'Další situace →',()=>{idx++;render();focusTitle()},'primary');next.disabled=true;const confirm=button('Zobrazit vysvětlení',()=>{const selected=field.querySelector('input:checked');if(!selected)return;const chosen=Number(selected.value),reason=reasonField.querySelector('input:checked');if(q.reasons&&!reason)return;const ok=q.ok.includes(chosen)&&(!q.reasons||Number(reason.value)===q.reasonOk);answers.push({cat:q.cat,ok});[...field.querySelectorAll('input'),...reasonField.querySelectorAll('input')].forEach(x=>x.disabled=true);feedback.append(node('strong',q.reasons?(ok?'Dobře jsi rozpoznal/a, co rozhoduje.':'I zvolený důvod může být užitečný. Zvaž ale hlavní hledisko.'):(ok?'To dává smysl.':'Zkus zvážit i jiný postup.')),node('p',q.why));if(q.reasons)feedback.append(node('p','Hlavní hledisko v této situaci: '+q.reasons[q.reasonOk]));else if(!ok)feedback.append(node('p',(q.lines?'Věta ke kontrole: ':'Možný postup: ')+q.ok.map(i=>q.opts[i]).join(' / ')));feedback.hidden=false;confirm.disabled=true;next.disabled=false;next.focus({preventScroll:true})},'primary');confirm.disabled=true;
+opts.forEach(o=>{const lab=node('label',undefined,'option'),inp=node('input');inp.type='radio';inp.name=hostId;inp.value=o.i;inp.addEventListener('change',()=>{if(q.reasons)reasonField.hidden=false;ready()});if(q.lines)lab.classList.add('model-line');lab.append(inp,node('span',o.text));field.append(lab)});const row=node('div',undefined,'actions');row.append(confirm,next);host.append(field,reasonField,row,feedback)}
+return {start}}
+const situations=quiz('situation-box',DATA.situations,false),verify=quiz('verify-box',DATA.verify,true);
+for(const cat of new Set(DATA.prompts.map(p=>p[0])))$('prompt-filter').append(option(cat,cat));
+function renderPrompts(){const h=$('prompt-list'),f=$('prompt-filter').value,young=$('mode').value==='young';h.replaceChildren();const all=DATA.prompts.filter(p=>f==='all'||p[0]===f);const list=young&&f==='all'?all.filter((p,i)=>[0,2,4,7,9,12,16,18,21].includes(i)):all;for(const p of list){const card=node('article',undefined,'prompt-card');card.append(node('span',p[0],'small'),node('h3',p[1]),node('span','Vlastní práce: '+p[4],'tag-work'),node('blockquote',p[2]),node('p',p[3]),button('Kopírovat prompt',()=>copy(p[2])));h.append(card)}}$('prompt-filter').addEventListener('change',renderPrompts);
+// New prompt-repair practice. Learner's text is never evaluated or sent.
+const repairs=[
+{bad:'Napiš mi referát o fotosyntéze tak, abych ho mohl/a rovnou odevzdat.',opts:['Vysvětli mi fotosyntézu a připrav osnovu, kterou použiji.','Zeptej se na můj návrh a upozorni na jednu mezeru.','Připrav vzorový referát, podle něhož napíšu vlastní.'],ok:1,why:'Pokud je cílem samostatný referát, nejprve sestav vlastní osnovu. Otázky a připomínky pomáhají rozvíjet tvůj návrh. Vzor nebo osnova mohou být vhodné, pokud je učitel výslovně dovolil.'},
+{bad:'Oprav můj program a vysvětli mi všechny změny. Mám procvičit hledání chyb.',opts:['Ukaž mi opravenou část kódu a vysvětli rozdíl.','Navrhni tři možné příčiny a označ tu nejpravděpodobnější.','Polož mi otázku k výstupu, který jsem čekal/a, a nech mě chybu hledat.'],ok:2,why:'Při tréninku ladění je důležité samostatně formulovat hypotézu a ověřit ji. Úplná oprava nebo seznam příčin mohou být užitečné později, pokud se stále nedaří.'},
+{bad:'Vytvoř mi argumenty pro názor, který jsem dostal/a za úkol obhájit. Mám trénovat vlastní argumentaci.',opts:['Nejdřív ti napíšu své argumenty; polož mi kritické otázky.','Navrhni argumenty pro obě strany, já vyberu přesvědčivé.','Navrhni osnovu debaty a doplň příklady pro můj názor.'],ok:0,why:'Pokud trénuješ tvorbu argumentů, vlastní návrh musí přijít první. Porovnání argumentů obou stran je vhodné, pokud je cílem rozbor, nikoli jejich samostatné vytváření.'}];let ri=0;
+const repairCriteria=[
+['Nejdřív navrhnu vlastní osnovu nebo sepíšu, co o fotosyntéze vím.','Žádám o otázky, nápovědu nebo zpětnou vazbu ke svému návrhu.','Výslovně nechávám napsání referátu na sobě; nežádám hotový text.'],
+['Popíšu vlastní pokus, očekávaný výstup nebo podezření na příčinu chyby.','Žádám o dílčí nápovědu či otázku k odhalení chyby.','Opravu a následný test programu provedu sám/sama; nežádám hotový kód.'],
+['Nejdřív uvedu vlastní názor a pokus o argumentaci.','Žádám o kritické otázky či zpětnou vazbu k mým argumentům.','Konečné argumenty a jejich obhajobu vytvářím sám/sama.']];
+function repairChecklist(){const host=$('repair-criteria');host.replaceChildren();for(const text of repairCriteria[ri]){const label=node('label',undefined,'option'),input=node('input');input.type='checkbox';input.addEventListener('change',repairReviewStatus);label.append(input,node('span',text));host.append(label)}repairReviewStatus()}
+function repairReviewStatus(){const checked=$('repair-criteria').querySelectorAll('input:checked').length;$('repair-review-status').textContent=checked===0?'Až si napíšeš vlastní prompt, zkontroluj ho podle tří vodítek.':checked===3?'Všechny tři principy sis ve svém textu zkontroloval/a. Ještě si jej přečti.':`Zkontrolováno ${checked} ze 3 vodítek. Zkus chybějící principy do promptu doplnit.`}
+function renderRepair(){const r=repairs[ri],h=$('repair-options');h.replaceChildren();$('repair-count').textContent=`${ri+1} / ${repairs.length}`;$('repair-bad').textContent='„'+r.bad+'“';$('repair-feedback').hidden=true;$('repair-confirm').disabled=true;$('repair-next').disabled=true;$('repair-next').textContent=ri===repairs.length-1?'Znovu od začátku':'Další prompt';$('repair-own').value='';repairChecklist();for(const o of shuffled(r.opts.map((text,i)=>({text,i})))){const l=node('label',undefined,'option'),input=node('input');input.type='radio';input.name='repair';input.value=o.i;input.addEventListener('change',()=>{$('repair-confirm').disabled=false});l.append(input,node('span',o.text));h.append(l)}}
+$('repair-confirm').onclick=()=>{const r=repairs[ri],v=$('repair-options').querySelector('input:checked');if(!v)return;const f=$('repair-feedback');f.replaceChildren(node('strong',Number(v.value)===r.ok?'Tato varianta nejlépe podporuje daný cíl.':'Tato varianta může pomoci, ale zvaž cíl úkolu.'),node('p',r.why));f.hidden=false;$('repair-options').querySelectorAll('input').forEach(x=>x.disabled=true);$('repair-confirm').disabled=true;$('repair-next').disabled=false};$('repair-next').onclick=()=>{ri=(ri+1)%repairs.length;renderRepair();$('repair-bad').tabIndex=-1;$('repair-bad').focus()};renderRepair();
+$('repair-own').addEventListener('input',()=>{for(const input of $('repair-criteria').querySelectorAll('input'))input.checked=false;repairReviewStatus()});
+function syncRecord(){const short=$('record-kind').value==='short';$('record-extra-top').hidden=false;$('record-extra-bottom').hidden=short;$('record-result').hidden=true;} $('record-kind').addEventListener('change',syncRecord);const recordIds=['tool','purpose','scope','own','verified'];
+function recordMetadata(){return ['Datum: '+new Date().toLocaleDateString('cs-CZ'),'Typ úkolu: '+DATA.contexts[$('context').value][0],'Věkový režim: '+($('mode').value==='young'?'Mladší žáci (prima až kvarta)':'Starší žáci (kvinta až oktáva)'),'Rozsah záznamu: '+($('record-kind').value==='short'?'stručný':'podrobný')].join('\n')}
+function cleanPart(id){return $(id).value.trim().replace(/\s+/g,' ').replace(/[.!?;]+$/,'')}
+function recordSentence(){const full=$('record-kind').value==='full';return 'Využití AI při práci ('+['nástroj: '+cleanPart('tool'),'účel: '+cleanPart('purpose'),'rozsah pomoci: '+cleanPart('scope'),'vlastní práce: '+cleanPart('own'),...(full?['ověření a úpravy: '+cleanPart('verified')]:[])].join('; ')+').'}
+$('record').addEventListener('submit',e=>{e.preventDefault();const ids=$('record-kind').value==='short'?['tool','purpose','scope','own']:recordIds;if(ids.some(id=>!$(id).value.trim())){toast('Vyplň všechny položky, případně uveď, že se položka netýká úkolu.');$(ids.find(id=>!$(id).value.trim())).focus();return}const labels=['Nástroj','Účel','Rozsah pomoci AI','Moje samostatná práce','Ověření a úpravy'];$('record-output').textContent=recordMetadata()+'\n\n'+ids.map(id=>`${labels[recordIds.indexOf(id)]}: ${$(id).value.trim()}`).join('\n\n');$('record-sentence').textContent=recordSentence();$('record-result').hidden=false;$('record-result').scrollIntoView({block:'nearest'})});$('record').addEventListener('reset',()=>{$('record-result').hidden=true;$('record-output').textContent='';$('record-sentence').textContent='';setTimeout(()=>{$('record-kind').value=$('mode').value==='young'?'short':'full';syncRecord()},0)});$('record').addEventListener('input',()=>{$('record-result').hidden=true});$('copy-record').onclick=()=>copy($('record-output').textContent);$('copy-sentence').onclick=()=>copy($('record-sentence').textContent);$('print-record').onclick=()=>printContent([node('h1','AI kompas – záznam využití AI'),node('pre',$('record-output').textContent),node('h2','Stručná deklarace do práce'),node('pre',$('record-sentence').textContent),node('p','Záznam nenahrazuje citace zdrojů ani další požadavky učitele.')]);
+// Only the same-origin school project may supply the original logo; local/offline and other hosts have text fallback.
+const logo=$('project-logo');logo.addEventListener('load',()=>{if(logo.naturalWidth){logo.hidden=false;$('logo-fallback').hidden=true}});logo.addEventListener('error',()=>{logo.hidden=true;$('logo-fallback').hidden=false});
+if(location.protocol==='https:'&&location.hostname==='gymklob.github.io'){fetch('/digitalni-bezpecnost/index.html',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{const doc=new DOMParser().parseFromString(html,'text/html'),src=doc.querySelector('.o2-project-logo img')?.getAttribute('src');if(src&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(src))logo.src=src}).catch(()=>{})}
+updateMode();
+
+$('download-record').onclick=()=>download($('record-output').textContent,'AI-kompas-zaznam.txt');
+
+</script></body></html>
